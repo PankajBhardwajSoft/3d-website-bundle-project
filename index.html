@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#faf6ee;color:#2a1d14;font-family:Mulish,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:#a77a26}
+input,textarea,select,button{font-family:inherit}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#faf6ee">
+
+  <div style="background:#1b130d;color:#d9c7a3;font-size:13px">
+    <div style="max-width:1280px;margin:0 auto;padding:9px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;gap:22px;flex-wrap:wrap">
+        <span>Toll Free: <a href="tel:9254025200" style="color:#f1dfb5;font-weight:600">9254025200</a></span>
+        <a href="mailto:Bharataroma1978@gmail.com">Bharataroma1978@gmail.com</a>
+      </div>
+      <span style="font-family:Cinzel,serif;letter-spacing:0.2em;font-size:11px;color:#c9a35a">The Fragrance of India · Since 1978</span>
+    </div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:20;background:#1b130d;border-bottom:1px solid #3a2c20;color:#efe3c8">
+    <div style="max-width:1280px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <a href="#top" style="display:flex;align-items:center">
+        <img src="assets/logo.png" alt="Bharat Aroma – The Fragrance of India, Since 1978" style="height:62px;width:auto;display:block"></img>
+      </a>
+      <nav style="display:flex;gap:30px;font-size:14px;font-weight:600;letter-spacing:0.02em;flex-wrap:wrap">
+        <a href="#top">Home</a>
+        <a href="#range">Our Range</a>
+        <a href="#about">About Us</a>
+        <a href="#quality">Quality</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" style="background:#a77a26;color:#fff;padding:11px 22px;border-radius:2px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase" style-hover="background:#8a6420;color:#fff">Trade Enquiry</a>
+    </div>
+  </header>
+
+  <section id="top" ref="{{ heroRef }}" data-screen-label="Hero" style="height:360vh;position:relative;background:#120c07;color:#f6ecd6">
+    <div style="position:sticky;top:0;height:100vh;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#3a2210 0%,#1d120a 45%,#0d0805 100%)"></div>
+      <div ref="{{ grainRef }}" style="position:absolute;inset:0"></div>
+
+      <div ref="{{ s1Ref }}" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:0 24px;pointer-events:none;background:radial-gradient(ellipse 42% 38% at 50% 50%,rgba(13,8,5,0.82) 0%,rgba(13,8,5,0.5) 55%,rgba(13,8,5,0) 100%)">
+        <h1 style="margin:0;line-height:0">
+          <img src="assets/logo.png" alt="Bharat Aroma – The Fragrance of India, Since 1978" style="width:min(560px,78vw);height:auto;display:block;filter:drop-shadow(0 10px 40px rgba(0,0,0,0.7))"></img>
+        </h1>
+      </div>
+
+      <div ref="{{ s2Ref }}" style="position:absolute;inset:0;display:flex;align-items:center;opacity:0;pointer-events:none">
+        <div style="max-width:1280px;width:100%;margin:0 auto;padding:0 28px;box-sizing:border-box">
+          <div style="max-width:460px;display:flex;flex-direction:column;gap:18px">
+            <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.3em;color:#e2bd6b">Extra long grain · Naturally aged</div>
+            <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,5vw,68px);line-height:1.02;margin:0;color:#f6ecd6">Every grain, aged for length and fragrance.</h2>
+            <p style="margin:0;font-size:17px;line-height:1.7;color:#d9c7a3">Grown and milled in Karnal, Haryana, in the heart of India’s basmati belt.</p>
+          </div>
+        </div>
+      </div>
+
+      <div ref="{{ s3Ref }}" style="position:absolute;left:0;right:0;top:15%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding:0 24px;opacity:0;pointer-events:none">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.3em;color:#e2bd6b">Bharat Aroma Basmati</div>
+        <h2 style="font-family:Cinzel,serif;font-weight:600;font-size:clamp(34px,4.6vw,64px);line-height:1.08;margin:0;color:#f3d48a">The Aroma of India,<br>The Promise of Purity</h2>
+        <a href="#range" style="pointer-events:auto;background:#f3d48a;color:#2a1d14;padding:14px 28px;border-radius:2px;font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase" style-hover="background:#fff;color:#2a1d14">Explore our range</a>
+      </div>
+
+      <div ref="{{ cueRef }}" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#c9a35a;pointer-events:none">
+        <span>Scroll</span>
+        <span style="width:1px;height:42px;background:linear-gradient(#c9a35a,rgba(201,163,90,0))"></span>
+      </div>
+      <div style="position:absolute;right:28px;top:50%;transform:translateY(-50%);width:2px;height:120px;background:rgba(201,163,90,0.25)">
+        <div ref="{{ barRef }}" style="width:100%;height:0%;background:#e2bd6b"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packs" data-screen-label="3D Pack" style="background:{{ heroBg }};transition:background 0.7s ease;color:#f6ecd6;overflow:hidden">
+    <div style="max-width:1280px;margin:0 auto;padding:56px 28px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">Our packs in 3D</div>
+        <h2 style="font-family:Cinzel,serif;font-weight:600;font-size:clamp(40px,5.4vw,72px);line-height:1.02;margin:0;color:#f3d48a">{{ cur.name }}</h2>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-style:italic;color:#f6ecd6;margin-top:-8px">{{ cur.line }}</div>
+        <p style="font-size:17px;line-height:1.7;margin:0;max-width:470px;color:#efe3c8;text-wrap:pretty">Bharat Aroma brings you the finest basmati rice, aged to perfection for rich aroma, flavour and purity in every grain.</p>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:#efe3c8;border-top:1px solid rgba(243,212,138,0.35);padding-top:18px">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">Net weight</span><span style="font-weight:700;font-size:16px">30 kg</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">Bag size</span><span style="font-weight:700;font-size:16px">14.5 × 32 × 4 in</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">Best before</span><span style="font-weight:700;font-size:16px">24 months</span></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+          <a href="#contact" style="background:#f3d48a;color:#2a1d14;padding:14px 26px;border-radius:2px;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase" style-hover="background:#fff;color:#2a1d14">Enquire for this pack</a>
+          <a href="#range" style="border:1px solid #f3d48a;color:#f3d48a;padding:13px 26px;border-radius:2px;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase" style-hover="background:rgba(243,212,138,0.12);color:#f3d48a">View all 8 packs</a>
+        </div>
+      </div>
+      <div style="position:relative;height:600px;display:flex;flex-direction:column">
+        <div style="position:absolute;left:50%;bottom:52px;width:300px;height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,0.45),rgba(0,0,0,0) 70%)"></div>
+        <div ref="{{ canvasRef }}" style="position:relative;flex:1;cursor:grab;touch-action:pan-y"></div>
+        <div style="text-align:center;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#e2bd6b;padding-top:8px">{{ hint }}</div>
+      </div>
+    </div>
+    <div style="max-width:1280px;margin:0 auto;padding:0 28px 34px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+          <button onClick="{{ p.select }}" title="{{ p.name }}" style="display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.22);border:1px solid {{ p.ring }};color:#f6ecd6;padding:7px 14px 7px 7px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:600" style-hover="background:rgba(0,0,0,0.35)">
+            <span style="width:20px;height:20px;border-radius:50%;background:{{ p.color }};border:1px solid #e2bd6b"></span>
+            <span>{{ p.short }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Features" style="background:#1b130d;color:#efe3c8">
+    <div style="max-width:1280px;margin:0 auto;padding:26px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:8px;height:8px;transform:rotate(45deg);background:#c9a35a;flex:none"></span>
+          <span style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.08em">{{ f }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="range" data-screen-label="Our Range" style="background:#faf6ee">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">Our Range</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Eight basmati packs, one standard of purity</h2>
+        <p style="margin:0;max-width:560px;font-size:16px;line-height:1.7;color:#5d4c3c">All packs are 30 kg. Select a pack to view it in 3D.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+          <button onClick="{{ p.view }}" style="text-align:left;background:#fff;border:1px solid #eadfc8;padding:18px 18px 20px;cursor:pointer;display:flex;flex-direction:column;gap:14px;color:#2a1d14;transition:transform 0.25s, box-shadow 0.25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(60,35,10,0.35)">
+            <div style="width:100%;aspect-ratio:0.66;display:flex;align-items:center;justify-content:center;background:#fbf8f2">
+              <sc-if value="{{ p.hasThumb }}" hint-placeholder-val="{{ false }}">
+                <div role="img" aria-label="{{ p.name }} 30 kg pack" style="width:92%;height:96%;background-image:url({{ p.thumb }});background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 10px 14px rgba(40,20,5,0.25))"></div>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #eadfc8;padding-top:14px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="width:12px;height:12px;border-radius:50%;background:{{ p.color }}"></span>
+                <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">{{ p.colorName }} pack</span>
+              </div>
+              <div style="font-family:Cinzel,serif;font-weight:600;font-size:19px">{{ p.name }}</div>
+              <div style="font-size:14px;color:#5d4c3c">{{ p.line }} · 30 kg</div>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" data-screen-label="About" style="background:#f1e8d6">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">About Us</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">The fragrance of India, since 1978</h2>
+        <p style="margin:0;font-size:17px;line-height:1.75;color:#4a3b2d;text-wrap:pretty">Bharat Aroma basmati is grown, aged and milled in Karnal, Haryana, in the heart of India’s basmati belt. Every grain is naturally aged for length and fragrance, then hygienically processed and packed.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px">
+          <div style="background:#faf6ee;border:1px solid #e2d4b8;padding:20px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Manufactured &amp; packed by</span>
+            <span style="font-weight:700">HRBL Agrotec Pvt Ltd</span>
+            <span style="color:#5d4c3c;font-size:14px">Taraori (Karnal), Haryana</span>
+          </div>
+          <div style="background:#faf6ee;border:1px solid #e2d4b8;padding:20px;display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Marketed by</span>
+            <span style="font-weight:700">Harihar Global Food LLP</span>
+            <span style="color:#5d4c3c;font-size:14px">Nilokheri (Karnal), Haryana</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;aspect-ratio:1.15;background:radial-gradient(ellipse at 50% 40%,#3a2210 0%,#1d120a 60%,#120c07 100%);overflow:hidden">
+        <sc-for list="{{ fan }}" as="f" hint-placeholder-count="5">
+          <div style="position:absolute;left:50%;bottom:-6%;width:34%;aspect-ratio:0.62;margin-left:-17%;transform-origin:50% 100%;transform:{{ f.tf }};z-index:{{ f.z }};background-image:url({{ f.thumb }});background-size:contain;background-position:center bottom;background-repeat:no-repeat;filter:drop-shadow(0 18px 24px rgba(0,0,0,0.55))"></div>
+        </sc-for>
+        <div style="position:absolute;left:24px;top:22px;font-family:Cinzel,serif;font-size:11px;letter-spacing:0.3em;color:#e2bd6b">Since 1978</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quality" data-screen-label="Quality" style="background:#faf6ee">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">Quality &amp; Certifications</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Certified, registered and made in India</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid #2a1d14">
+        <sc-for list="{{ certs }}" as="c" hint-placeholder-count="4">
+          <div style="padding:26px 22px 26px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #e2d4b8">
+            <div style="font-family:Cinzel,serif;font-weight:700;font-size:22px">{{ c.title }}</div>
+            <div style="font-size:14px;color:#5d4c3c">{{ c.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px">
+        <div style="background:#1b130d;color:#efe3c8;padding:32px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.18em;color:#e2bd6b">Storage instructions</div>
+          <div style="font-size:17px;line-height:1.6">Avoid direct sunlight. Keep in a cool &amp; dry place.</div>
+          <div style="font-size:14px;color:#c9b99a">Best before 24 months from the date of packing.</div>
+        </div>
+        <div style="background:#a77a26;color:#fff;padding:32px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.18em">Recipes on every pack</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.1;font-weight:600">28+ authentic rice recipes from different states of India</div>
+          <div style="font-size:14px">Scan the QR code on the back of any pack.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-screen-label="Contact" style="background:#f1e8d6">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:56px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">Contact</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Distributors, wholesalers &amp; export enquiries</h2>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;font-size:16px">
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Toll free</span><a href="tel:9254025200" style="font-weight:700;font-size:22px">9254025200</a></div>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Email</span><a href="mailto:Bharataroma1978@gmail.com">Bharataroma1978@gmail.com</a><a href="mailto:Hariharglobal@gmail.com">Hariharglobal@gmail.com</a></div>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Plant</span><span>HRBL Agrotec Pvt Ltd, Taraori, Karnal, Haryana</span></div>
+        </div>
+      </div>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#1b130d;color:#efe3c8;padding:44px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:42px;color:#f3d48a">Thank you.</div>
+          <p style="margin:0;line-height:1.6">Your enquiry has opened in WhatsApp. Press send there and our team will reply with pricing and availability.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submit }}" style="background:#faf6ee;border:1px solid #e2d4b8;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <input name="name" required="" placeholder="Full name" style="padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;min-width:0"></input>
+          <input name="phone" required="" placeholder="Phone" style="padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;min-width:0"></input>
+          <input name="company" placeholder="Company / Shop" style="padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;min-width:0"></input>
+          <input name="city" placeholder="City / Country" style="padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;min-width:0"></input>
+          <select name="product" style="grid-column:1 / -1;padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;color:#2a1d14">
+            <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+              <option>{{ p.name }} ({{ p.colorName }}) – 30 kg</option>
+            </sc-for>
+          </select>
+          <textarea name="message" rows="4" placeholder="Quantity and requirement" style="grid-column:1 / -1;padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;resize:vertical"></textarea>
+          <button type="submit" style="grid-column:1 / -1;background:#a77a26;color:#fff;border:0;padding:15px;font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer" style-hover="background:#8a6420">Send enquiry on WhatsApp</button>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="background:#1b130d;color:#c9b99a">
+    <div style="max-width:1280px;margin:0 auto;padding:48px 28px 28px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <img src="assets/logo.png" alt="Bharat Aroma" style="height:96px;width:auto;display:block"></img>
+        </div>
+        <div style="display:flex;gap:26px;font-size:14px;flex-wrap:wrap">
+          <a href="#range">Our Range</a><a href="#about">About Us</a><a href="#quality">Quality</a><a href="#contact">Contact</a>
+          <a href="#" style="color:#f3d48a">Instagram</a><a href="#" style="color:#f3d48a">Facebook</a>
+        </div>
+      </div>
+      <div style="border-top:1px solid #3a2c20;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px">
+        <span>© 2026 Bharat Aroma. All rights reserved.</span>
+        <span>Recycle the bag · Keep your city clean</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;grainCount&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2400,&quot;min&quot;:800,&quot;max&quot;:5000,&quot;step&quot;:200,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Scroll hero&quot;},&quot;autoRotate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;3D pack&quot;},&quot;rotateSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.2,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3D pack&quot;}}">
+const PRODUCTS = [
+  { file: 1, name: 'Platinum Basmati', short: 'Platinum', line: '1121 Golden Rice', color: '#5e1220', colorName: 'Maroon' },
+  { file: 2, name: 'Luxury Basmati', short: 'Luxury', line: '1121 Steam Rice', color: '#17120e', colorName: 'Black' },
+  { file: 3, name: 'Gold Basmati', short: 'Gold', line: '1121 Golden Rice', color: '#0f4636', colorName: 'Emerald' },
+  { file: 4, name: 'Royal Basmati', short: 'Royal', line: '1121 Steam Rice', color: '#13286a', colorName: 'Royal Blue', alt: true },
+  { file: 5, name: 'Premium Basmati', short: 'Premium', line: 'Basmati Rice', color: '#2c6a62', colorName: 'Teal' },
+  { file: 6, name: 'Classic Basmati', short: 'Classic', line: 'Basmati Rice', color: '#5e4688', colorName: 'Purple' },
+  { file: 7, name: 'Everyday Basmati', short: 'Everyday', line: 'Golden Rice', color: '#8a4f30', colorName: 'Copper' },
+  { file: 8, name: 'Fine Basmati', short: 'Fine', line: 'Golden Rice', color: '#566b3d', colorName: 'Olive' }
+];
+const REGIONS = { std: [[0.035, 0.33], [0.335, 0.615], [0.62, 0.78]], alt: [[0.045, 0.395], [0.4, 0.73], [0.735, 0.84]] };
+
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * f));
+  return `rgb(${c.join(',')})`;
+}
+
+class Component extends DCLogic {
+  state = { idx: 0, sent: false, loading: true };
+  canvasRef = React.createRef();
+  heroRef = React.createRef(); grainRef = React.createRef();
+  s1Ref = React.createRef(); s2Ref = React.createRef(); s3Ref = React.createRef();
+  cueRef = React.createRef(); barRef = React.createRef();
+  cache = {};
+
+  async componentDidMount() {
+    this.THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    if (this._dead) return;
+    this.initScene();
+    this.showProduct(0);
+    this.initGrains();
+  }
+
+  initGrains() {
+    const THREE = this.THREE, el = this.grainRef.current;
+    if (!el) return;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    el.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    scene.add(new THREE.HemisphereLight(0xfff1d6, 0x2a1608, 1.2));
+    const key = new THREE.DirectionalLight(0xffe7b8, 2.4); key.position.set(4, 6, 6); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xd9a441, 1.6); rim.position.set(-6, -1, -4); scene.add(rim);
+
+    const N = this.props.grainCount ?? 2400;
+    const geo = new THREE.SphereGeometry(0.06, 12, 8); geo.scale(1, 4.6, 1);
+    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.05 }), N);
+    const ivory = new THREE.Color(0xf4ecda), gold = new THREE.Color(0xd9a441), col = new THREE.Color();
+    const R = Math.random, G = [];
+    for (let i = 0; i < N; i++) {
+      mesh.setColorAt(i, col.copy(R() < 0.08 ? gold : ivory).offsetHSL(0, 0, (R() - 0.5) * 0.06));
+      // cloud
+      const u = R() * 2 - 1, th = R() * Math.PI * 2, rr = 3 + Math.cbrt(R()) * 7;
+      const c = [Math.sqrt(1 - u * u) * Math.cos(th) * rr * 1.4, u * rr * 0.8, -2.5 - Math.abs(Math.sqrt(1 - u * u) * Math.sin(th) * rr)];
+      const cd = Math.hypot(c[0] / 1.6, c[1]);
+      if (cd < 3.6) { const k = 3.6 / Math.max(cd, 0.3); c[0] *= k; c[1] *= k; }
+      // spiral
+      const y = (i / N) * 9 - 4.5, a = y * 1.35 + (i % 3) * 2.094 + (R() - 0.5) * 0.35, sr = 0.9 + (y + 4.5) * 0.16 + (R() - 0.5) * 0.3;
+      const s = [Math.cos(a) * sr, y + (R() - 0.5) * 0.15, Math.sin(a) * sr];
+      // heap
+      const hr = 3.4 * Math.sqrt(R()), ha = R() * Math.PI * 2;
+      const h = [Math.cos(ha) * hr, -3.1 + Math.pow(1 - hr / 3.4, 1.4) * 2.3 * (0.75 + 0.25 * R()), Math.sin(ha) * hr * 0.75];
+      G.push({ c, s, h, cr: [R() * 6, R() * 6, R() * 6], sr: [0, -a, Math.PI / 2 - 0.25], hr: [(R() - 0.5) * 0.6, R() * 6, Math.PI / 2 + (R() - 0.5) * 0.6], sp: 0.3 + R() * 0.7, sc: 0.75 + R() * 0.5 });
+    }
+    mesh.instanceColor.needsUpdate = true;
+    const group = new THREE.Group(); group.add(mesh); scene.add(group);
+
+    const resize = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+    this._gResize = resize; addEventListener('resize', resize); resize();
+    const mouse = { x: 0, y: 0 };
+    this._gMove = e => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; };
+    addEventListener('mousemove', this._gMove);
+
+    const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const L = (a, b, t) => a + (b - a) * t;
+    let p = 0, pS = 0;
+    const onScroll = () => {
+      const hero = this.heroRef.current; if (!hero) return;
+      const r = hero.getBoundingClientRect();
+      p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    };
+    this._gScroll = onScroll; addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    const dummy = new THREE.Object3D(), clock = new THREE.Clock();
+    const loop = () => {
+      if (this._dead) return;
+      const t = clock.getElapsedTime();
+      pS += (p - pS) * 0.08;
+      const A = ss(0.12, 0.45, pS), B = ss(0.55, 0.85, pS), wide = innerWidth > 860;
+      for (let i = 0; i < N; i++) {
+        const g = G[i], drift = Math.sin(t * g.sp + i) * 0.15 * (1 - A);
+        const sx = g.s[0] + (wide ? 2.6 : 0), spin = t * 0.25;
+        const scx = Math.cos(spin) * g.s[0] - Math.sin(spin) * g.s[2] + (wide ? 2.6 : 0), scz = Math.sin(spin) * g.s[0] + Math.cos(spin) * g.s[2];
+        const x1 = L(g.c[0], scx, A), y1 = L(g.c[1] + drift, g.s[1], A), z1 = L(g.c[2], scz, A);
+        dummy.position.set(L(x1, g.h[0], B), L(y1, g.h[1], B), L(z1, g.h[2], B));
+        const r1 = [L(g.cr[0] + t * 0.5 * g.sp, g.sr[0], A), L(g.cr[1] + t * 0.3 * g.sp, g.sr[1] - spin, A), L(g.cr[2], g.sr[2], A)];
+        dummy.rotation.set(L(r1[0], g.hr[0], B), L(r1[1], g.hr[1], B), L(r1[2], g.hr[2], B));
+        dummy.scale.setScalar(g.sc);
+        dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      camera.position.set(mouse.x * 0.8, L(0.4, -0.6, B) - mouse.y * 0.5, L(L(15, 11, A), 9.5, B));
+      camera.lookAt(0, L(0, -1.6, B), 0);
+      group.rotation.y = L(0, t * 0.05, B);
+
+      const o1 = 1 - ss(0.08, 0.22, pS), o2 = ss(0.3, 0.4, pS) * (1 - ss(0.58, 0.66, pS)), o3 = ss(0.78, 0.9, pS);
+      const set = (ref, o, dy) => { const n = ref.current; if (n) { n.style.opacity = o; n.style.transform = `translateY(${(1 - o) * dy}px)`; n.style.visibility = o < 0.01 ? 'hidden' : 'visible'; } };
+      set(this.s1Ref, o1, -40); set(this.s2Ref, o2, 30); set(this.s3Ref, o3, 30);
+      if (this.cueRef.current) this.cueRef.current.style.opacity = 1 - ss(0.02, 0.1, pS);
+      if (this.barRef.current) this.barRef.current.style.height = (pS * 100).toFixed(1) + '%';
+      renderer.render(scene, camera);
+      this._gRaf = requestAnimationFrame(loop);
+    };
+    loop();
+    this._gRenderer = renderer;
+  }
+
+  initScene() {
+    const THREE = this.THREE, el = this.canvasRef.current;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    el.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+    camera.position.set(0, 0.15, 5.6);
+    scene.add(new THREE.HemisphereLight(0xfff4e0, 0x3a2a1a, 1.5));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffd79a, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-3, -1, 4); scene.add(fill);
+    const pivot = new THREE.Group(); scene.add(pivot);
+    Object.assign(this, { renderer, scene, camera, pivot });
+
+    const resize = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+    this._resize = resize; addEventListener('resize', resize); resize();
+
+    let drag = null, rotY = -0.45, vel = 0;
+    el.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rotY }; el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; });
+    el.addEventListener('pointermove', e => { if (!drag) return; const n = drag.r + (e.clientX - drag.x) * 0.01; vel = n - rotY; rotY = n; });
+    const up = () => { drag = null; el.style.cursor = 'grab'; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+
+    const clock = new THREE.Clock();
+    const loop = () => {
+      if (this._dead) return;
+      const dt = clock.getDelta(), t = clock.elapsedTime;
+      if (!drag) {
+        vel *= 0.93; rotY += vel;
+        if ((this.props.autoRotate ?? true) && Math.abs(vel) < 0.002) rotY += dt * 0.35 * (this.props.rotateSpeed ?? 1);
+      }
+      pivot.rotation.y = rotY;
+      pivot.position.y = Math.sin(t * 1.2) * 0.04;
+      pivot.rotation.z = Math.sin(t * 0.8) * 0.015;
+      renderer.render(scene, camera);
+      this._raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  async loadSet(i) {
+    if (this.cache[i]) return this.cache[i];
+    const THREE = this.THREE, p = PRODUCTS[i];
+    const img = new Image(); img.src = `assets/pack-${p.file}.jpg`; await img.decode();
+    const IW = img.naturalWidth, IH = img.naturalHeight, AW = 600, AH = 400, S = IW / AW;
+    const ac = document.createElement('canvas'); ac.width = AW; ac.height = AH;
+    const ax = ac.getContext('2d', { willReadFrequently: true }); ax.drawImage(img, 0, 0, AW, AH);
+    const d = ax.getImageData(0, 0, AW, AH).data;
+    const dark = (x, y) => { const k = (y * AW + x) * 4; return Math.min(d[k], d[k + 1], d[k + 2]) < 232; };
+    const run = (arr, th) => { let b = [0, 0], s = -1; for (let k = 0; k <= arr.length; k++) { if (k < arr.length && arr[k] > th) { if (s < 0) s = k; } else if (s >= 0) { if (k - s > b[1] - b[0]) b = [s, k]; s = -1; } } return b; };
+    const yMax = Math.round((p.alt ? 0.73 : 0.72) * AH);
+    const panels = (p.alt ? REGIONS.alt : REGIONS.std).map(([a, b], pi) => {
+      const x0 = Math.round(a * AW), x1 = Math.round(b * AW);
+      const rows = []; for (let y = 0; y < yMax; y++) { let n = 0; for (let x = x0; x < x1; x++) n += dark(x, y); rows.push(n / (x1 - x0)); }
+      const [ry0, ry1] = run(rows, 0.12);
+      const cols = []; for (let x = x0; x < x1; x++) { let n = 0; for (let y = ry0; y < ry1; y++) n += dark(x, y); cols.push(n / (ry1 - ry0)); }
+      const [cx0, cx1] = run(cols, 0.2);
+      const sx = Math.max(0, (x0 + cx0) * S - 1), sy = Math.max(0, ry0 * S - 6);
+      const sw = (cx1 - cx0) * S + 7, sh = (ry1 - ry0) * S + 12;
+      const ow = Math.round(Math.min(sw, pi === 2 ? 260 : 900)), oh = Math.round(sh * ow / sw);
+      const c = document.createElement('canvas'); c.width = ow; c.height = oh;
+      const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, sx, sy, sw, sh, 0, 0, ow, oh);
+      const id = cx.getImageData(0, 0, ow, oh), q = id.data, seen = new Uint8Array(ow * oh);
+      const st = new Int32Array(ow * oh * 2); let sp = 0;
+      for (let x = 0; x < ow; x++) { st[sp++] = x; st[sp++] = (oh - 1) * ow + x; }
+      for (let y = 0; y < oh; y++) { st[sp++] = y * ow; st[sp++] = y * ow + ow - 1; }
+      while (sp) {
+        const k = st[--sp]; if (seen[k]) continue; seen[k] = 1;
+        const j = k * 4, mn = Math.min(q[j], q[j + 1], q[j + 2]), mx = Math.max(q[j], q[j + 1], q[j + 2]);
+        if (!(mn > 226 || (mn > 180 && mx - mn < 16))) continue;
+        q[j + 3] = 0;
+        const x = k % ow;
+        if (x > 0 && !seen[k - 1]) st[sp++] = k - 1;
+        if (x < ow - 1 && !seen[k + 1]) st[sp++] = k + 1;
+        if (k >= ow && !seen[k - ow]) st[sp++] = k - ow;
+        if (k + ow < ow * oh && !seen[k + ow]) st[sp++] = k + ow;
+      }
+      cx.putImageData(id, 0, 0);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      return { tex, w: sw, h: sh, canvas: c };
+    });
+    panels[0].canvas.toBlob(b => { if (!this._dead && b) { const u = URL.createObjectURL(b); this.setState(s => ({ thumbs: { ...(s.thumbs || {}), [i]: u } })); } }, 'image/png');
+    return (this.cache[i] = { front: panels[0], back: panels[1], side: panels[2] });
+  }
+
+  async showProduct(i) {
+    const req = (this._req = i);
+    this.setState({ loading: true });
+    const set = await this.loadSet(i);
+    if (this._dead || req !== this._req) return;
+    const THREE = this.THREE, pivot = this.pivot;
+    while (pivot.children.length) { const m = pivot.children.pop(); m.geometry.dispose(); m.material.dispose(); }
+    const W = 1.45, H = W * set.front.h / set.front.w, halfD = W * 4 / 14.5 * 0.55;
+    const SX = 72, SY = Math.round(SX * H / W), cell = W / SX, fall = 0.34 / cell;
+    const mat = tex => new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.5, color: 0xa8a8a8, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.38, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.25 });
+    // Pillow surface: depth follows distance to the bag silhouette so front and back meet at a sealed edge.
+    const face = (panel, back) => {
+      const c = panel.canvas, cw = c.width, ch = c.height;
+      const a = c.getContext('2d').getImageData(0, 0, cw, ch).data;
+      const NX = SX + 1, NY = SY + 1, dist = new Float32Array(NX * NY);
+      for (let r = 0; r < NY; r++) for (let q = 0; q < NX; q++) {
+        const px = Math.min(cw - 1, Math.round(q / SX * (cw - 1))), py = Math.min(ch - 1, Math.round(r / SY * (ch - 1)));
+        const inside = a[(py * cw + px) * 4 + 3] > 128 && q > 0 && r > 0 && q < SX && r < SY;
+        dist[r * NX + q] = inside ? 1e6 : 0;
+      }
+      const D2 = Math.SQRT2;
+      for (let r = 0; r < NY; r++) for (let q = 0; q < NX; q++) { const k = r * NX + q; let v = dist[k]; if (!v) continue;
+        if (q > 0) v = Math.min(v, dist[k - 1] + 1); if (r > 0) { v = Math.min(v, dist[k - NX] + 1); if (q > 0) v = Math.min(v, dist[k - NX - 1] + D2); if (q < SX) v = Math.min(v, dist[k - NX + 1] + D2); } dist[k] = v; }
+      for (let r = NY - 1; r >= 0; r--) for (let q = NX - 1; q >= 0; q--) { const k = r * NX + q; let v = dist[k]; if (!v) continue;
+        if (q < SX) v = Math.min(v, dist[k + 1] + 1); if (r < SY) { v = Math.min(v, dist[k + NX] + 1); if (q < SX) v = Math.min(v, dist[k + NX + 1] + D2); if (q > 0) v = Math.min(v, dist[k + NX - 1] + D2); } dist[k] = v; }
+      const g = new THREE.PlaneGeometry(W, H, SX, SY), pos = g.attributes.position;
+      const sm = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+      for (let k = 0; k < pos.count; k++) {
+        const r = Math.floor(k / NX), yf = r / SY, xN = pos.getX(k) / W;
+        const d = Math.max(0, dist[k] - 1), e = Math.min(1, d / fall), ease = 1 - (1 - e) * (1 - e);
+        const seal = sm(0.02, 0.13, yf) * (1 - sm(0.955, 0.995, yf));
+        const dome = 0.86 + 0.14 * Math.cos(xN * Math.PI) * Math.sin(Math.PI * Math.min(1, Math.max(0, (yf - 0.05) / 0.92)));
+        pos.setZ(k, halfD * ease * seal * dome);
+      }
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, mat(panel.tex)); if (back) m.rotation.y = Math.PI; return m;
+    };
+    pivot.add(face(set.front, false), face(set.back, true));
+    const fit = H / 2 / Math.tan(15 * Math.PI / 180) * 1.12;
+    this.camera.position.z = Math.max(fit, 4);
+    this.setState({ loading: false });
+    PRODUCTS.map((_, k) => k).forEach(k => k !== i && setTimeout(() => this.loadSet(k), 800 + k * 150));
+  }
+
+  componentWillUnmount() {
+    this._dead = true; cancelAnimationFrame(this._raf); removeEventListener('resize', this._resize);
+    cancelAnimationFrame(this._gRaf); removeEventListener('resize', this._gResize); removeEventListener('scroll', this._gScroll); removeEventListener('mousemove', this._gMove);
+    if (this._gRenderer) { this._gRenderer.dispose(); this._gRenderer.domElement.remove(); }
+    if (this.renderer) { this.renderer.dispose(); this.renderer.domElement.remove(); }
+  }
+
+  select(i, scroll) {
+    this.setState({ idx: i });
+    if (this.THREE) this.showProduct(i);
+    if (scroll) { const s = document.getElementById('packs'); if (s) window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
+  }
+
+  renderVals() {
+    const { idx } = this.state, cur = PRODUCTS[idx];
+    return {
+      canvasRef: this.canvasRef,
+      heroRef: this.heroRef, grainRef: this.grainRef, s1Ref: this.s1Ref, s2Ref: this.s2Ref, s3Ref: this.s3Ref, cueRef: this.cueRef, barRef: this.barRef,
+      cur,
+      heroBg: `radial-gradient(ellipse at 70% 45%, ${shade(cur.color, 1.35)} 0%, ${cur.color} 45%, ${shade(cur.color, 0.55)} 100%)`,
+      hint: this.state.loading ? 'Loading pack…' : 'Drag to rotate the pack',
+      products: PRODUCTS.map((p, i) => ({
+        ...p,
+        thumb: (this.state.thumbs || {})[i] || '',
+        hasThumb: !!(this.state.thumbs || {})[i],
+        ring: i === idx ? '#f3d48a' : 'rgba(243,212,138,0.25)',
+        select: () => this.select(i, false),
+        view: () => this.select(i, true)
+      })),
+      fan: [[1, -26, -78, 1], [4, -13, -40, 2], [0, 0, 0, 3], [2, 13, 40, 2], [6, 26, 78, 1]].map(([k, r, x, z]) => ({
+        thumb: (this.state.thumbs || {})[k] || '',
+        tf: `translateX(${x}%) rotate(${r}deg)`, z
+      })),
+      features: ['Extra Long Grain', 'Rich Aroma & Flavour', 'Naturally Aged', 'Premium Quality', 'Hygienically Processed'],
+      certs: [
+        { title: 'ISO 9001', sub: 'Certified quality management' },
+        { title: 'FSSAI', sub: 'Lic. No. 19824010000075' },
+        { title: 'APEDA', sub: 'Reg. No. APEDA/33123' },
+        { title: 'Make in India', sub: 'Grown, milled & packed in Haryana' }
+      ],
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: e => {
+        e.preventDefault();
+        const f = e.target, v = n => (f.elements[n] && f.elements[n].value || '').trim();
+        const lines = ['*New enquiry – Bharat Aroma website*', 'Name: ' + v('name'), 'Phone: ' + v('phone')];
+        if (v('company')) lines.push('Company: ' + v('company'));
+        if (v('city')) lines.push('City / Country: ' + v('city'));
+        lines.push('Product: ' + v('product'));
+        if (v('message')) lines.push('Requirement: ' + v('message'));
+        window.open('https://wa.me/919254025200?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+        this.setState({ sent: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
