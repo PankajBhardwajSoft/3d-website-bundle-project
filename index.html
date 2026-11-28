@@ -66,9 +66,9 @@ html{scroll-behavior:smooth}
         </div>
       </div>
 
-      <div ref="{{ s3Ref }}" style="position:absolute;left:0;right:0;top:15%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding:0 24px;opacity:0;pointer-events:none">
+      <div ref="{{ s3Ref }}" style="position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:0 24px;opacity:0;pointer-events:none">
         <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.3em;color:#e2bd6b">Bharat Aroma Basmati</div>
-        <h2 style="font-family:Cinzel,serif;font-weight:600;font-size:clamp(34px,4.6vw,64px);line-height:1.08;margin:0;color:#f3d48a">The Aroma of India,<br>The Promise of Purity</h2>
+        <h2 style="font-family:Cinzel,serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.1;margin:0;color:#f3d48a">The Aroma of India,<br>The Promise of Purity</h2>
         <a href="#range" style="pointer-events:auto;background:#f3d48a;color:#2a1d14;padding:14px 28px;border-radius:2px;font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase" style-hover="background:#fff;color:#2a1d14">Explore our range</a>
       </div>
 
@@ -268,7 +268,7 @@ html{scroll-behavior:smooth}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;grainCount&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2400,&quot;min&quot;:800,&quot;max&quot;:5000,&quot;step&quot;:200,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Scroll hero&quot;},&quot;autoRotate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;3D pack&quot;},&quot;rotateSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.2,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3D pack&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;grainCount&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1800,&quot;min&quot;:600,&quot;max&quot;:4000,&quot;step&quot;:200,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Scroll hero (gold leaves)&quot;},&quot;autoRotate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;3D pack&quot;},&quot;rotateSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.2,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3D pack&quot;}}">
 const PRODUCTS = [
   { file: 1, name: 'Platinum Basmati', short: 'Platinum', line: '1121 Golden Rice', color: '#5e1220', colorName: 'Maroon' },
   { file: 2, name: 'Luxury Basmati', short: 'Luxury', line: '1121 Steam Rice', color: '#17120e', colorName: 'Black' },
@@ -316,13 +316,25 @@ class Component extends DCLogic {
     const key = new THREE.DirectionalLight(0xffe7b8, 2.4); key.position.set(4, 6, 6); scene.add(key);
     const rim = new THREE.DirectionalLight(0xd9a441, 1.6); rim.position.set(-6, -1, -4); scene.add(rim);
 
-    const N = this.props.grainCount ?? 2400;
-    const geo = new THREE.SphereGeometry(0.06, 12, 8); geo.scale(1, 4.6, 1);
-    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.05 }), N);
-    const ivory = new THREE.Color(0xf4ecda), gold = new THREE.Color(0xd9a441), col = new THREE.Color();
+    const N = this.props.grainCount ?? 1800;
+    // Gold leaf, same almond shape as the logo petals, lightly folded along its spine.
+    const LS = new THREE.Shape(), LL = 0.13, LW = 0.12;
+    LS.moveTo(0, -LL); LS.quadraticCurveTo(LW, 0, 0, LL); LS.quadraticCurveTo(-LW, 0, 0, -LL);
+    const geo = new THREE.ShapeGeometry(LS, 10), gp = geo.attributes.position;
+    for (let k = 0; k < gp.count; k++) gp.setZ(k, -Math.abs(gp.getX(k)) * 0.7);
+    geo.computeVertexNormals();
+    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.6, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2, emissive: 0x2a1704, side: THREE.DoubleSide }), N);
+    const golds = [0xe0a83a, 0xf3cf73, 0xc88d22, 0xeabb52].map(c => new THREE.Color(c)), col = new THREE.Color();
+    const PET = [
+      { b: [0, -1.05], c: [0, 0.6], t: [0, 2.25], w: 0.6 },
+      { b: [-0.14, -1.15], c: [-1.35, -0.95], t: [-2.55, 0.8], w: 0.55 },
+      { b: [0.14, -1.15], c: [1.35, -0.95], t: [2.55, 0.8], w: 0.55 }
+    ];
+    const bez = (p, s) => { const u = 1 - s; return [u * u * p.b[0] + 2 * u * s * p.c[0] + s * s * p.t[0], u * u * p.b[1] + 2 * u * s * p.c[1] + s * s * p.t[1]]; };
+    const bezT = (p, s) => { const u = 1 - s; const x = 2 * u * (p.c[0] - p.b[0]) + 2 * s * (p.t[0] - p.c[0]), y = 2 * u * (p.c[1] - p.b[1]) + 2 * s * (p.t[1] - p.c[1]), l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
     const R = Math.random, G = [];
     for (let i = 0; i < N; i++) {
-      mesh.setColorAt(i, col.copy(R() < 0.08 ? gold : ivory).offsetHSL(0, 0, (R() - 0.5) * 0.06));
+      mesh.setColorAt(i, col.copy(golds[(R() * golds.length) | 0]).offsetHSL(0, 0, (R() - 0.5) * 0.06));
       // cloud
       const u = R() * 2 - 1, th = R() * Math.PI * 2, rr = 3 + Math.cbrt(R()) * 7;
       const c = [Math.sqrt(1 - u * u) * Math.cos(th) * rr * 1.4, u * rr * 0.8, -2.5 - Math.abs(Math.sqrt(1 - u * u) * Math.sin(th) * rr)];
@@ -331,10 +343,14 @@ class Component extends DCLogic {
       // spiral
       const y = (i / N) * 9 - 4.5, a = y * 1.35 + (i % 3) * 2.094 + (R() - 0.5) * 0.35, sr = 0.9 + (y + 4.5) * 0.16 + (R() - 0.5) * 0.3;
       const s = [Math.cos(a) * sr, y + (R() - 0.5) * 0.15, Math.sin(a) * sr];
-      // heap
-      const hr = 3.4 * Math.sqrt(R()), ha = R() * Math.PI * 2;
-      const h = [Math.cos(ha) * hr, -3.1 + Math.pow(1 - hr / 3.4, 1.4) * 2.3 * (0.75 + 0.25 * R()), Math.sin(ha) * hr * 0.75];
-      G.push({ c, s, h, cr: [R() * 6, R() * 6, R() * 6], sr: [0, -a, Math.PI / 2 - 0.25], hr: [(R() - 0.5) * 0.6, R() * 6, Math.PI / 2 + (R() - 0.5) * 0.6], sp: 0.3 + R() * 0.7, sc: 0.75 + R() * 0.5 });
+      // logo emblem: three petals, mostly on the outline like the logo
+      const pi = R() < 0.38 ? 0 : (R() < 0.5 ? 1 : 2), P = PET[pi], sE = Math.pow(R(), 0.9);
+      const ax = bez(P, sE), tg = bezT(P, sE), nr = [-tg[1], tg[0]];
+      const hw = P.w * Math.pow(Math.sin(Math.PI * sE), 0.8), edge = R() < 0.8;
+      const vv = edge ? (R() < 0.5 ? -1 : 1) * (0.88 + R() * 0.12) : (R() * 2 - 1) * 0.6;
+      const h = [ax[0] + nr[0] * hw * vv, ax[1] + nr[1] * hw * vv + 0.7, (R() - 0.5) * 0.12];
+      const ang = Math.atan2(tg[0], tg[1]) + (edge ? 0 : (R() - 0.5) * 0.8);
+      G.push({ c, s, h, cr: [R() * 6, R() * 6, R() * 6], sr: [0, -a, Math.PI / 2 - 0.25], hr: [(R() - 0.5) * 0.25, (R() - 0.5) * 0.25, -ang], sp: 0.3 + R() * 0.7, sc: 0.85 + R() * 0.35, sl: 0.9 + R() * 0.2 });
     }
     mesh.instanceColor.needsUpdate = true;
     const group = new THREE.Group(); group.add(mesh); scene.add(group);
@@ -369,13 +385,13 @@ class Component extends DCLogic {
         dummy.position.set(L(x1, g.h[0], B), L(y1, g.h[1], B), L(z1, g.h[2], B));
         const r1 = [L(g.cr[0] + t * 0.5 * g.sp, g.sr[0], A), L(g.cr[1] + t * 0.3 * g.sp, g.sr[1] - spin, A), L(g.cr[2], g.sr[2], A)];
         dummy.rotation.set(L(r1[0], g.hr[0], B), L(r1[1], g.hr[1], B), L(r1[2], g.hr[2], B));
-        dummy.scale.setScalar(g.sc);
+        dummy.scale.set(g.sc, g.sc * g.sl, g.sc);
         dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
       }
       mesh.instanceMatrix.needsUpdate = true;
-      camera.position.set(mouse.x * 0.8, L(0.4, -0.6, B) - mouse.y * 0.5, L(L(15, 11, A), 9.5, B));
-      camera.lookAt(0, L(0, -1.6, B), 0);
-      group.rotation.y = L(0, t * 0.05, B);
+      camera.position.set(mouse.x * 0.8, L(0.4, 0.4, B) - mouse.y * 0.5, L(L(15, 11, A), 10, B));
+      camera.lookAt(0, L(0, 0.45, B), 0);
+      group.rotation.y = B * Math.sin(t * 0.6) * 0.12;
 
       const o1 = 1 - ss(0.08, 0.22, pS), o2 = ss(0.3, 0.4, pS) * (1 - ss(0.58, 0.66, pS)), o3 = ss(0.78, 0.9, pS);
       const set = (ref, o, dy) => { const n = ref.current; if (n) { n.style.opacity = o; n.style.transform = `translateY(${(1 - o) * dy}px)`; n.style.visibility = o < 0.01 ? 'hidden' : 'visible'; } };
