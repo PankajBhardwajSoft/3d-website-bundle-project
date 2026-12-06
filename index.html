@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="./image-slot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,8 +38,11 @@ html{scroll-behavior:smooth}
       <nav style="display:flex;gap:30px;font-size:14px;font-weight:600;letter-spacing:0.02em;flex-wrap:wrap">
         <a href="#top">Home</a>
         <a href="#range">Our Range</a>
+        <a href="#journey">Our Journey</a>
+        <a href="#film">Film</a>
         <a href="#about">About Us</a>
-        <a href="#quality">Quality</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#faq">FAQs</a>
         <a href="#contact">Contact</a>
       </nav>
       <a href="#contact" style="background:#a77a26;color:#fff;padding:11px 22px;border-radius:2px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase" style-hover="background:#8a6420;color:#fff">Trade Enquiry</a>
@@ -61,13 +65,13 @@ html{scroll-behavior:smooth}
           <div style="max-width:460px;display:flex;flex-direction:column;gap:18px">
             <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.3em;color:#e2bd6b">Extra long grain · Naturally aged</div>
             <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,5vw,68px);line-height:1.02;margin:0;color:#f6ecd6">Every grain, aged for length and fragrance.</h2>
-            <p style="margin:0;font-size:17px;line-height:1.7;color:#d9c7a3">Grown and milled in Karnal, Haryana, in the heart of India’s basmati belt.</p>
+            <p style="margin:0;font-size:17px;line-height:1.7;color:#d9c7a3">India’s heritage rice, grown in the heart of the basmati belt.</p>
           </div>
         </div>
       </div>
 
       <div ref="{{ s3Ref }}" style="position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:0 24px;opacity:0;pointer-events:none">
-        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.3em;color:#e2bd6b">Bharat Aroma Basmati</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.4vw,30px);color:#f6ecd6">Har Dane Mein Bharat Ki Khushboo</div>
         <h2 style="font-family:Cinzel,serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.1;margin:0;color:#f3d48a">The Aroma of India,<br>The Promise of Purity</h2>
         <a href="#range" style="pointer-events:auto;background:#f3d48a;color:#2a1d14;padding:14px 28px;border-radius:2px;font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase" style-hover="background:#fff;color:#2a1d14">Explore our range</a>
       </div>
@@ -82,7 +86,7 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section id="packs" data-screen-label="3D Pack" style="background:{{ heroBg }};transition:background 0.7s ease;color:#f6ecd6;overflow:hidden">
+  <section id="packs" data-screen-label="3D Pack" style="display:none;background:{{ heroBg }};transition:background 0.7s ease;color:#f6ecd6;overflow:hidden">
     <div style="max-width:1280px;margin:0 auto;padding:56px 28px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center">
       <div style="display:flex;flex-direction:column;gap:22px">
         <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">Our packs in 3D</div>
@@ -128,6 +132,103 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <section id="journey" data-screen-label="Journey" style="background:#120c07;color:#efe3c8">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:start">
+      <div style="position:sticky;top:120px;display:flex;flex-direction:column;gap:22px">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">From field to plate</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,4.6vw,60px);line-height:1.04;margin:0;color:#f6ecd6">How every grain of Bharat Aroma is made</h2>
+        <p style="margin:0;font-size:17px;line-height:1.7;color:#c9b99a;max-width:440px">Four steps that bring you India’s heritage rice.<br><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#e2bd6b">Khet se thaali tak, har kadam par dhyaan.</span></p>
+        <div style="display:flex;flex-direction:column;gap:2px;margin-top:10px;border-left:1px solid #3a2c20">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <button onClick="{{ s.go }}" style="text-align:left;background:none;border:0;border-left:2px solid {{ s.bar }};margin-left:-1px;padding:10px 18px;cursor:pointer;display:flex;gap:16px;align-items:baseline;color:{{ s.ink }};transition:color 0.3s">
+              <span style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.1em">{{ s.num }}</span>
+              <span style="font-family:Cinzel,serif;font-size:20px;letter-spacing:0.06em">{{ s.title }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div id="{{ s.id }}" data-step="{{ $index }}" style="min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:18px;border-top:1px solid #3a2c20;padding:48px 0;opacity:{{ s.op }};transition:opacity 0.5s">
+            <div style="position:relative;width:100%;aspect-ratio:16/10;margin-bottom:8px">
+              <image-slot id="journey-{{ $index }}" shape="rect" src="{{ s.img }}" placeholder="{{ s.ph }}"></image-slot>
+              <div style="position:absolute;right:-10px;bottom:-26px;font-family:Cinzel,serif;font-size:clamp(70px,9vw,128px);line-height:0.85;color:#e2bd6b;font-weight:600;pointer-events:none;text-shadow:0 6px 24px rgba(0,0,0,0.6)">{{ s.num }}</div>
+            </div>
+            <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.3em;color:#e2bd6b">{{ s.title }}</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:0;color:#f6ecd6">{{ s.head }}</h3>
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#e2bd6b">{{ s.hi }}</div>
+            <p style="margin:0;font-size:17px;line-height:1.75;color:#d9c7a3;max-width:520px;text-wrap:pretty">{{ s.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" data-screen-label="Process" style="background:#1b130d;color:#efe3c8;border-top:1px solid #3a2c20">
+    <div style="max-width:1280px;margin:0 auto;padding:80px 28px;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">Inside the mill</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0;color:#f6ecd6">Four checks before the bag is sealed</h2>
+        </div>
+        <span style="font-size:14px;color:#c9b99a">India’s heritage rice</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:#3a2c20;border:1px solid #3a2c20">
+        <sc-for list="{{ process }}" as="p" hint-placeholder-count="4">
+          <div style="background:#1b130d;padding:0 0 30px;display:flex;flex-direction:column;gap:12px">
+            <div style="width:100%;aspect-ratio:4/3;margin-bottom:10px"><image-slot id="mill-{{ $index }}" shape="rect" placeholder="{{ p.ph }}"></image-slot></div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding:0 26px">
+            <div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;transform:rotate(45deg);background:#c9a35a"></span><span style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.12em;color:#c9a35a">{{ p.num }}</span></div>
+            <div style="font-family:Cinzel,serif;font-weight:600;font-size:22px;color:#f3d48a">{{ p.title }}</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#e2bd6b">{{ p.hi }}</div>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#d9c7a3">{{ p.body }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="farmers" data-screen-label="Farmers" style="background:#f1e8d6">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">Our farmers</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Bharat ki mitti, Bharat ke kisaan</h2>
+        <p style="margin:0;font-size:17px;line-height:1.75;color:#4a3b2d;text-wrap:pretty">Our basmati starts with farming families who have grown India’s heritage rice for generations in the fertile plains of the north. They know the soil, the water and the season, and every grain carries that care from the field to your plate.</p>
+      </div>
+      <div style="position:relative;padding-bottom:90px">
+      <div style="width:100%;aspect-ratio:5/4"><image-slot id="farmers-main" shape="rect" src="assets/photo-field.jpg" placeholder="Farmer in a basmati paddy field"></image-slot></div>
+      <blockquote style="position:absolute;left:-28px;right:22%;bottom:0;margin:0;background:#1b130d;color:#efe3c8;padding:36px 34px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.6)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,2.6vw,36px);line-height:1.15;color:#f3d48a;font-style:italic">“Achha chawal khet mein hi shuru hota hai.”</div>
+        <div style="font-size:15px;color:#c9b99a;line-height:1.6">Good rice starts in the field. That is why every Bharat Aroma pack begins with paddy from the basmati belt.</div>
+      </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="film" data-screen-label="Brand Film" style="background:#120c07;color:#efe3c8">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:flex;flex-direction:column;gap:36px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:680px">
+          <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">Brand film</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0;color:#f6ecd6">Dekhiye, kaise banta hai Bharat Aroma</h2>
+        </div>
+        <span style="font-size:15px;color:#c9b99a;max-width:340px">India’s heritage rice, from the field to your plate.</span>
+      </div>
+      <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,0.8)">
+        <sc-if value="{{ film.yt }}" hint-placeholder-val="{{ false }}">
+          <iframe src="{{ film.src }}" title="Bharat Aroma brand film" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+        </sc-if>
+        <sc-if value="{{ film.file }}" hint-placeholder-val="{{ false }}">
+          <video src="{{ film.src }}" controls="" playsInline="" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
+        </sc-if>
+        <sc-if value="{{ film.none }}" hint-placeholder-val="{{ true }}">
+          <iframe src="Brand Film.dc.html" title="Bharat Aroma brand film" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
   <section id="range" data-screen-label="Our Range" style="background:#faf6ee">
     <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:flex;flex-direction:column;gap:48px">
       <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
@@ -135,8 +236,14 @@ html{scroll-behavior:smooth}
         <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Eight basmati packs, one standard of purity</h2>
         <p style="margin:0;max-width:560px;font-size:16px;line-height:1.7;color:#5d4c3c">All packs are 30 kg. Select a pack to view it in 3D.</p>
       </div>
+      <sc-for list="{{ ranges }}" as="g" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #2a1d14;padding-bottom:12px">
+          <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap"><span style="font-family:Cinzel,serif;font-weight:600;font-size:26px">{{ g.name }}</span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#8a6420">{{ g.hi }}</span></div>
+          <span style="font-size:14px;color:#5d4c3c">{{ g.desc }}</span>
+        </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px">
-        <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+        <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="3">
           <button onClick="{{ p.view }}" style="text-align:left;background:#fff;border:1px solid #eadfc8;padding:18px 18px 20px;cursor:pointer;display:flex;flex-direction:column;gap:14px;color:#2a1d14;transition:transform 0.25s, box-shadow 0.25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(60,35,10,0.35)">
             <div style="width:100%;aspect-ratio:0.66;display:flex;align-items:center;justify-content:center;background:#fbf8f2">
               <sc-if value="{{ p.hasThumb }}" hint-placeholder-val="{{ false }}">
@@ -154,6 +261,8 @@ html{scroll-behavior:smooth}
           </button>
         </sc-for>
       </div>
+      </div>
+      </sc-for>
     </div>
   </section>
 
@@ -162,17 +271,17 @@ html{scroll-behavior:smooth}
       <div style="display:flex;flex-direction:column;gap:20px">
         <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">About Us</div>
         <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">The fragrance of India, since 1978</h2>
-        <p style="margin:0;font-size:17px;line-height:1.75;color:#4a3b2d;text-wrap:pretty">Bharat Aroma basmati is grown, aged and milled in Karnal, Haryana, in the heart of India’s basmati belt. Every grain is naturally aged for length and fragrance, then hygienically processed and packed.</p>
+        <p style="margin:0;font-size:17px;line-height:1.75;color:#4a3b2d;text-wrap:pretty">Bharat Aroma is India’s heritage rice, grown, aged and milled in the heart of the basmati belt. Every grain is naturally aged for length and fragrance, then hygienically processed and packed.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px">
           <div style="background:#faf6ee;border:1px solid #e2d4b8;padding:20px;display:flex;flex-direction:column;gap:6px">
             <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Manufactured &amp; packed by</span>
             <span style="font-weight:700">HRBL Agrotec Pvt Ltd</span>
-            <span style="color:#5d4c3c;font-size:14px">Taraori (Karnal), Haryana</span>
+            <span style="color:#5d4c3c;font-size:14px">India’s heritage rice</span>
           </div>
           <div style="background:#faf6ee;border:1px solid #e2d4b8;padding:20px;display:flex;flex-direction:column;gap:6px">
             <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Marketed by</span>
             <span style="font-weight:700">Harihar Global Food LLP</span>
-            <span style="color:#5d4c3c;font-size:14px">Nilokheri (Karnal), Haryana</span>
+            <span style="color:#5d4c3c;font-size:14px">India’s heritage rice</span>
           </div>
         </div>
       </div>
@@ -214,6 +323,53 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <section id="recipes" data-screen-label="Recipes" style="background:#f1e8d6">
+    <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:flex;flex-direction:column;gap:44px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+          <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">Recipes</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Ghar ka khaana, Bharat Aroma ke saath</h2>
+        </div>
+        <span style="font-size:15px;color:#5d4c3c;max-width:340px">Scan the QR code on any pack for full step-by-step recipes.</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px">
+        <sc-for list="{{ recipes }}" as="r" hint-placeholder-count="8">
+          <div style="background:#faf6ee;border:1px solid #e2d4b8;padding:0 0 22px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:transform 0.25s, box-shadow 0.25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(60,35,10,0.35)">
+            <div style="width:100%;aspect-ratio:4/3;margin-bottom:6px"><image-slot id="recipe-{{ $index }}" shape="rect" placeholder="{{ r.name }} photo"></image-slot></div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding:0 24px;flex:1">
+            <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">{{ r.region }}</span>
+            <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:1.05">{{ r.name }}</div>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:#4a3b2d;flex:1">{{ r.desc }}</p>
+            <div style="display:flex;align-items:center;gap:8px;border-top:1px solid #e2d4b8;padding-top:12px;font-size:13px;color:#5d4c3c"><span style="width:10px;height:10px;border-radius:50%;background:{{ r.color }}"></span>Best with {{ r.pack }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" data-screen-label="FAQs" style="background:#faf6ee">
+    <div style="max-width:960px;margin:0 auto;padding:96px 28px;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">FAQs</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Questions from our buyers</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid #2a1d14">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
+          <div style="border-bottom:1px solid #e2d4b8">
+            <button onClick="{{ q.toggle }}" style="width:100%;background:none;border:0;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;text-align:left;color:#2a1d14">
+              <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;line-height:1.25">{{ q.q }}</span>
+              <span style="flex:none;width:32px;height:32px;border:1px solid #a77a26;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#a77a26;font-size:20px;transform:rotate({{ q.rot }}deg);transition:transform 0.3s">+</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 56px 26px 0;font-size:16px;line-height:1.75;color:#4a3b2d;text-wrap:pretty">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" data-screen-label="Contact" style="background:#f1e8d6">
     <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:56px">
       <div style="display:flex;flex-direction:column;gap:20px">
@@ -222,7 +378,7 @@ html{scroll-behavior:smooth}
         <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;font-size:16px">
           <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Toll free</span><a href="tel:9254025200" style="font-weight:700;font-size:22px">9254025200</a></div>
           <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Email</span><a href="mailto:Bharataroma1978@gmail.com">Bharataroma1978@gmail.com</a><a href="mailto:Hariharglobal@gmail.com">Hariharglobal@gmail.com</a></div>
-          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Plant</span><span>HRBL Agrotec Pvt Ltd, Taraori, Karnal, Haryana</span></div>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">Plant</span><span>HRBL Agrotec Pvt Ltd · India’s heritage rice</span></div>
         </div>
       </div>
       <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
@@ -252,12 +408,31 @@ html{scroll-behavior:smooth}
   <footer style="background:#1b130d;color:#c9b99a">
     <div style="max-width:1280px;margin:0 auto;padding:48px 28px 28px;display:flex;flex-direction:column;gap:28px">
       <div style="display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start">
-        <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;flex-direction:column;gap:14px">
           <img src="assets/logo.png" alt="Bharat Aroma" style="height:96px;width:auto;display:block"></img>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#e2bd6b">Har Dane Mein Bharat Ki Khushboo</div>
         </div>
         <div style="display:flex;gap:26px;font-size:14px;flex-wrap:wrap">
-          <a href="#range">Our Range</a><a href="#about">About Us</a><a href="#quality">Quality</a><a href="#contact">Contact</a>
-          <a href="#" style="color:#f3d48a">Instagram</a><a href="#" style="color:#f3d48a">Facebook</a>
+          <a href="#range">Our Range</a><a href="#journey">Our Journey</a><a href="#about">About Us</a><a href="#quality">Quality</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+          <a href="#recipes">Recipes</a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end;border-top:1px solid #3a2c20;padding-top:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;flex:1 1 340px;max-width:480px">
+          <div style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.18em;color:#e2bd6b">Newsletter</div>
+          <div style="font-size:14px">Get new recipes and offers on WhatsApp.</div>
+          <form onSubmit="{{ subscribe }}" style="display:flex;gap:0">
+            <input name="phone" required="" type="tel" placeholder="Your WhatsApp number" style="flex:1;min-width:0;padding:13px 14px;border:1px solid #5a4632;background:#120c07;color:#efe3c8;font-size:14px"></input>
+            <button type="submit" style="background:#a77a26;color:#fff;border:0;padding:0 20px;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer" style-hover="background:#8a6420">{{ subLabel }}</button>
+          </form>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.18em;color:#e2bd6b">Follow us</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="https://www.instagram.com/bharataroma1978/" target="_blank" rel="noopener" style="border:1px solid #5a4632;padding:10px 16px;font-size:13px;font-weight:600;color:#f3d48a" style-hover="background:#2a1d14;color:#f3d48a">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61594373034740" target="_blank" rel="noopener" style="border:1px solid #5a4632;padding:10px 16px;font-size:13px;font-weight:600;color:#f3d48a" style-hover="background:#2a1d14;color:#f3d48a">Facebook</a>
+            <a href="https://wa.me/919254025200" target="_blank" rel="noopener" style="border:1px solid #5a4632;padding:10px 16px;font-size:13px;font-weight:600;color:#f3d48a" style-hover="background:#2a1d14;color:#f3d48a">WhatsApp</a>
+          </div>
         </div>
       </div>
       <div style="border-top:1px solid #3a2c20;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px">
@@ -268,7 +443,7 @@ html{scroll-behavior:smooth}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;grainCount&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1800,&quot;min&quot;:600,&quot;max&quot;:4000,&quot;step&quot;:200,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Scroll hero (gold leaves)&quot;},&quot;autoRotate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;3D pack&quot;},&quot;rotateSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.2,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3D pack&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;videoUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand film&quot;},&quot;grainCount&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1800,&quot;min&quot;:600,&quot;max&quot;:4000,&quot;step&quot;:200,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Scroll hero (gold leaves)&quot;},&quot;autoRotate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;3D pack&quot;},&quot;rotateSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.2,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;3D pack&quot;}}">
 const PRODUCTS = [
   { file: 1, name: 'Platinum Basmati', short: 'Platinum', line: '1121 Golden Rice', color: '#5e1220', colorName: 'Maroon' },
   { file: 2, name: 'Luxury Basmati', short: 'Luxury', line: '1121 Steam Rice', color: '#17120e', colorName: 'Black' },
@@ -279,6 +454,41 @@ const PRODUCTS = [
   { file: 7, name: 'Everyday Basmati', short: 'Everyday', line: 'Golden Rice', color: '#8a4f30', colorName: 'Copper' },
   { file: 8, name: 'Fine Basmati', short: 'Fine', line: 'Golden Rice', color: '#566b3d', colorName: 'Olive' }
 ];
+const STEPS = [
+  { title: 'Sourced', hi: 'Ugaakar', ph: 'Basmati paddy field', img: 'assets/photo-field.jpg', head: 'From India’s basmati belt', body: 'Our paddy comes from India’s basmati belt, where this heritage rice has been grown for centuries.' },
+  { title: 'Aged', hi: 'Sanjokar', ph: 'Paddy stored for ageing', img: 'assets/photo-ageing.jpg', head: 'Naturally aged for length and fragrance', body: 'The grain is rested before milling, so it cooks longer, separates cleanly and carries a richer aroma.' },
+  { title: 'Milled', hi: 'Nikhaarkar', ph: 'Rice milling line', img: 'assets/photo-mill.jpg', head: 'Hygienically processed', body: 'In our modern mill, the rice is cleaned, milled and graded so only extra-long, even grains go into the bag.' },
+  { title: 'Packed', hi: 'Sahejkar', ph: 'Sealed 30 kg packs', img: 'assets/pack-7.jpg', head: 'Sealed in 30 kg bags', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
+];
+const PROCESS = [
+  { title: 'Cleaning', ph: 'Paddy cleaning', hi: 'Saaf-safaai', body: 'Dust, stones and husk are removed from the paddy before milling.' },
+  { title: 'Ageing', ph: 'Silos / storage', hi: 'Samay ka swaad', body: 'The grain is naturally aged, which brings out its length, aroma and fluffiness.' },
+  { title: 'Dehusking', ph: 'Husking machine', hi: 'Chhilka utaarna', body: 'The outer husk is gently removed and the grain is milled and polished.' },
+  { title: 'Grading', ph: 'Sorted grains close-up', hi: 'Chhaant kar', body: 'Grains are sorted by length and colour so every bag is even and consistent.' }
+];
+const RANGES = [
+  { name: 'Premium 1121', hi: 'Khaas mauke ke liye', desc: 'Extra-long 1121 basmati, steam and golden', files: [1, 2, 3, 4] },
+  { name: 'Everyday Basmati', hi: 'Roz ke khaane ke liye', desc: 'Aromatic basmati for daily cooking', files: [5, 6] },
+  { name: 'Value Golden', hi: 'Bachat bhi, swaad bhi', desc: 'Golden rice for hotels, caterers and bulk buyers', files: [7, 8] }
+];
+const RECIPES = [
+  { name: 'Veg Biryani', region: 'North India', desc: 'Layered rice and spiced vegetables, slow-cooked on dum.', pack: 1 },
+  { name: 'Hyderabadi Biryani', region: 'Telangana', desc: 'Saffron, fried onions and mint in the classic dum style.', pack: 3 },
+  { name: 'Kashmiri Pulao', region: 'Kashmir', desc: 'Mildly sweet rice with dry fruits, saffron and whole spices.', pack: 2 },
+  { name: 'Veg Pulao', region: 'All India', desc: 'One-pot rice with seasonal vegetables and whole garam masala.', pack: 4 },
+  { name: 'Jeera Rice', region: 'Punjab', desc: 'Fluffy rice tempered with cumin and ghee, made for dal.', pack: 5 },
+  { name: 'Lemon Rice', region: 'Karnataka', desc: 'Tangy rice with mustard seeds, curry leaves and peanuts.', pack: 6 },
+  { name: 'Bisi Bele Bath', region: 'Karnataka', desc: 'Rice, toor dal and vegetables cooked with a hot spice blend.', pack: 7 },
+  { name: 'Kheer', region: 'All India', desc: 'Rice simmered in milk with cardamom, sugar and nuts.', pack: 8 }
+];
+const FAQS = [
+  { q: 'What pack sizes are available?', a: 'All eight Bharat Aroma packs come in 30 kg bags (14.5 × 32 × 4 in).' },
+  { q: 'What is the difference between 1121 Steam and 1121 Golden rice?', a: 'Both are 1121 extra-long basmati. Steam rice is steam-treated and stays creamy white; Golden rice is parboiled, which gives it a golden tint and firmer, more separate grains.' },
+  { q: 'Where is the rice produced?', a: 'Bharat Aroma is India’s heritage rice, grown in the basmati belt of India and milled and packed in our own facility.' },
+  { q: 'How long does it keep, and how should it be stored?', a: 'Best before 24 months from the date of packing. Store in a cool, dry place away from direct sunlight.' },
+  { q: 'Do you supply distributors and export buyers?', a: 'Yes. We are APEDA registered and FSSAI licensed. Send your requirement through the enquiry form and our team will share pricing and availability.' },
+  { q: 'How do I place an order?', a: 'Fill in the enquiry form below. It opens WhatsApp with your details filled in, or call us on 9254025200.' }
+];
 const REGIONS = { std: [[0.035, 0.33], [0.335, 0.615], [0.62, 0.78]], alt: [[0.045, 0.395], [0.4, 0.73], [0.735, 0.84]] };
 
 function shade(hex, f) {
@@ -288,7 +498,7 @@ function shade(hex, f) {
 }
 
 class Component extends DCLogic {
-  state = { idx: 0, sent: false, loading: true };
+  state = { idx: 0, sent: false, loading: true, step: 0, faq: 0 };
   canvasRef = React.createRef();
   heroRef = React.createRef(); grainRef = React.createRef();
   s1Ref = React.createRef(); s2Ref = React.createRef(); s3Ref = React.createRef();
@@ -301,6 +511,13 @@ class Component extends DCLogic {
     this.initScene();
     this.showProduct(0);
     this.initGrains();
+  }
+  componentDidUpdate() { this.watchSteps(); }
+  watchSteps() {
+    if (this._io) return;
+    const els = document.querySelectorAll('[data-step]'); if (els.length < 4) return;
+    this._io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) this.setState({ step: +e.target.dataset.step }); }), { rootMargin: '-45% 0px -45% 0px' });
+    els.forEach(el => this._io.observe(el));
   }
 
   initGrains() {
@@ -538,7 +755,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    this._dead = true; cancelAnimationFrame(this._raf); removeEventListener('resize', this._resize);
+    this._dead = true; if (this._io) this._io.disconnect(); cancelAnimationFrame(this._raf); removeEventListener('resize', this._resize);
     cancelAnimationFrame(this._gRaf); removeEventListener('resize', this._gResize); removeEventListener('scroll', this._gScroll); removeEventListener('mousemove', this._gMove);
     if (this._gRenderer) { this._gRenderer.dispose(); this._gRenderer.domElement.remove(); }
     if (this.renderer) { this.renderer.dispose(); this.renderer.domElement.remove(); }
@@ -547,7 +764,7 @@ class Component extends DCLogic {
   select(i, scroll) {
     this.setState({ idx: i });
     if (this.THREE) this.showProduct(i);
-    if (scroll) { const s = document.getElementById('packs'); if (s) window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
+    if (scroll) { const s = document.getElementById('packs'); if (s && s.offsetParent) window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
   }
 
   renderVals() {
@@ -575,8 +792,32 @@ class Component extends DCLogic {
         { title: 'ISO 9001', sub: 'Certified quality management' },
         { title: 'FSSAI', sub: 'Lic. No. 19824010000075' },
         { title: 'APEDA', sub: 'Reg. No. APEDA/33123' },
-        { title: 'Make in India', sub: 'Grown, milled & packed in Haryana' }
+        { title: 'Make in India', sub: 'India’s heritage rice' }
       ],
+      steps: STEPS.map((s, i) => ({ ...s, num: '0' + (i + 1), id: 'step-' + i,
+        op: i === this.state.step ? 1 : 0.35,
+        bar: i === this.state.step ? '#e2bd6b' : 'transparent',
+        ink: i === this.state.step ? '#f3d48a' : '#8a7a62',
+        go: () => { const el = document.getElementById('step-' + i); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 140, behavior: 'smooth' }); } })),
+      film: (() => { const u = (this.props.videoUrl || '').trim(); const m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+        if (m) return { yt: true, file: false, none: false, src: 'https://www.youtube.com/embed/' + m[1] + '?rel=0&modestbranding=1' };
+        if (u) return { yt: false, file: true, none: false, src: u };
+        return { yt: false, file: false, none: true, src: '' }; })(),
+      process: PROCESS.map((p, i) => ({ ...p, num: '0' + (i + 1) })),
+      ranges: RANGES.map(g => ({ ...g, items: g.files.map(f => {
+        const i = PRODUCTS.findIndex(p => p.file === f), p = PRODUCTS[i], th = (this.state.thumbs || {})[i];
+        return { ...p, thumb: th || '', hasThumb: !!th, view: () => this.select(i, true) };
+      }) })),
+      recipes: RECIPES.map(r => { const p = PRODUCTS.find(x => x.file === r.pack); return { ...r, pack: p.name, color: p.color }; }),
+      subLabel: this.state.subbed ? 'Opened ✓' : 'Subscribe',
+      subscribe: e => {
+        e.preventDefault();
+        const ph = (e.target.elements.phone.value || '').trim();
+        window.open('https://wa.me/919254025200?text=' + encodeURIComponent('Please add me to the Bharat Aroma newsletter. My WhatsApp: ' + ph), '_blank');
+        this.setState({ subbed: true });
+      },
+      faqs: FAQS.map((f, i) => ({ ...f, open: this.state.faq === i, rot: this.state.faq === i ? 45 : 0,
+        toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) })),
       sent: this.state.sent,
       notSent: !this.state.sent,
       submit: e => {
