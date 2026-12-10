@@ -176,7 +176,7 @@ html{scroll-behavior:smooth}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:#3a2c20;border:1px solid #3a2c20">
         <sc-for list="{{ process }}" as="p" hint-placeholder-count="4">
           <div style="background:#1b130d;padding:0 0 30px;display:flex;flex-direction:column;gap:12px">
-            <div style="width:100%;aspect-ratio:4/3;margin-bottom:10px"><image-slot id="mill-{{ $index }}" shape="rect" placeholder="{{ p.ph }}"></image-slot></div>
+            <div style="width:100%;aspect-ratio:4/3;margin-bottom:10px"><image-slot id="mill-{{ $index }}" shape="rect" src="{{ p.img }}" placeholder="{{ p.ph }}"></image-slot></div>
             <div style="display:flex;flex-direction:column;gap:12px;padding:0 26px">
             <div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;transform:rotate(45deg);background:#c9a35a"></span><span style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.12em;color:#c9a35a">{{ p.num }}</span></div>
             <div style="font-family:Cinzel,serif;font-weight:600;font-size:22px;color:#f3d48a">{{ p.title }}</div>
@@ -335,7 +335,7 @@ html{scroll-behavior:smooth}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px">
         <sc-for list="{{ recipes }}" as="r" hint-placeholder-count="8">
           <div style="background:#faf6ee;border:1px solid #e2d4b8;padding:0 0 22px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:transform 0.25s, box-shadow 0.25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(60,35,10,0.35)">
-            <div style="width:100%;aspect-ratio:4/3;margin-bottom:6px"><image-slot id="recipe-{{ $index }}" shape="rect" placeholder="{{ r.name }} photo"></image-slot></div>
+            <div style="width:100%;aspect-ratio:4/3;margin-bottom:6px"><image-slot id="recipe-{{ $index }}" shape="rect" src="{{ r.img }}" placeholder="{{ r.name }} photo"></image-slot></div>
             <div style="display:flex;flex-direction:column;gap:12px;padding:0 24px;flex:1">
             <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">{{ r.region }}</span>
             <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:1.05">{{ r.name }}</div>
@@ -461,10 +461,10 @@ const STEPS = [
   { title: 'Packed', hi: 'Sahejkar', ph: 'Sealed 30 kg packs', img: 'assets/pack-7.jpg', head: 'Sealed in 30 kg bags', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
 ];
 const PROCESS = [
-  { title: 'Cleaning', ph: 'Paddy cleaning', hi: 'Saaf-safaai', body: 'Dust, stones and husk are removed from the paddy before milling.' },
-  { title: 'Ageing', ph: 'Silos / storage', hi: 'Samay ka swaad', body: 'The grain is naturally aged, which brings out its length, aroma and fluffiness.' },
-  { title: 'Dehusking', ph: 'Husking machine', hi: 'Chhilka utaarna', body: 'The outer husk is gently removed and the grain is milled and polished.' },
-  { title: 'Grading', ph: 'Sorted grains close-up', hi: 'Chhaant kar', body: 'Grains are sorted by length and colour so every bag is even and consistent.' }
+  { title: 'Cleaning', ph: 'Paddy cleaning', img: 'assets/photo-cleaning.jpg', hi: 'Saaf-safaai', body: 'Dust, stones and husk are removed from the paddy before milling.' },
+  { title: 'Ageing', ph: 'Silos / storage', img: 'assets/photo-silos.jpg', hi: 'Samay ka swaad', body: 'The grain is naturally aged, which brings out its length, aroma and fluffiness.' },
+  { title: 'Dehusking', ph: 'Husking machine', img: 'assets/photo-dehusking.jpg', hi: 'Chhilka utaarna', body: 'The outer husk is gently removed and the grain is milled and polished.' },
+  { title: 'Grading', ph: 'Sorted grains close-up', img: 'assets/photo-mill.jpg', hi: 'Chhaant kar', body: 'Grains are sorted by length and colour so every bag is even and consistent.' }
 ];
 const RANGES = [
   { name: 'Premium 1121', hi: 'Khaas mauke ke liye', desc: 'Extra-long 1121 basmati, steam and golden', files: [1, 2, 3, 4] },
@@ -472,14 +472,14 @@ const RANGES = [
   { name: 'Value Golden', hi: 'Bachat bhi, swaad bhi', desc: 'Golden rice for hotels, caterers and bulk buyers', files: [7, 8] }
 ];
 const RECIPES = [
-  { name: 'Veg Biryani', region: 'North India', desc: 'Layered rice and spiced vegetables, slow-cooked on dum.', pack: 1 },
-  { name: 'Hyderabadi Biryani', region: 'Telangana', desc: 'Saffron, fried onions and mint in the classic dum style.', pack: 3 },
-  { name: 'Kashmiri Pulao', region: 'Kashmir', desc: 'Mildly sweet rice with dry fruits, saffron and whole spices.', pack: 2 },
-  { name: 'Veg Pulao', region: 'All India', desc: 'One-pot rice with seasonal vegetables and whole garam masala.', pack: 4 },
-  { name: 'Jeera Rice', region: 'Punjab', desc: 'Fluffy rice tempered with cumin and ghee, made for dal.', pack: 5 },
-  { name: 'Lemon Rice', region: 'Karnataka', desc: 'Tangy rice with mustard seeds, curry leaves and peanuts.', pack: 6 },
-  { name: 'Bisi Bele Bath', region: 'Karnataka', desc: 'Rice, toor dal and vegetables cooked with a hot spice blend.', pack: 7 },
-  { name: 'Kheer', region: 'All India', desc: 'Rice simmered in milk with cardamom, sugar and nuts.', pack: 8 }
+  { name: 'Veg Biryani', img: 'assets/recipe-veg-biryani.png', region: 'North India', desc: 'Layered rice and spiced vegetables, slow-cooked on dum.', pack: 1 },
+  { name: 'Hyderabadi Biryani', img: 'assets/recipe-hyderabadi-biryani.png', region: 'Telangana', desc: 'Saffron, fried onions and mint in the classic dum style.', pack: 3 },
+  { name: 'Kashmiri Pulao', img: 'assets/recipe-kashmiri-pulao.png', region: 'Kashmir', desc: 'Mildly sweet rice with dry fruits, saffron and whole spices.', pack: 2 },
+  { name: 'Veg Pulao', img: 'assets/recipe-veg-pulao.png', region: 'All India', desc: 'One-pot rice with seasonal vegetables and whole garam masala.', pack: 4 },
+  { name: 'Jeera Rice', img: 'assets/recipe-jeera.png', region: 'Punjab', desc: 'Fluffy rice tempered with cumin and ghee, made for dal.', pack: 5 },
+  { name: 'Lemon Rice', img: 'assets/recipe-lemon-rice.png', region: 'Karnataka', desc: 'Tangy rice with mustard seeds, curry leaves and peanuts.', pack: 6 },
+  { name: 'Bisi Bele Bath', img: 'assets/recipe-bisi-bele-bath.png', region: 'Karnataka', desc: 'Rice, toor dal and vegetables cooked with a hot spice blend.', pack: 7 },
+  { name: 'Kheer', img: 'assets/recipe-kheer.png', region: 'All India', desc: 'Rice simmered in milk with cardamom, sugar and nuts.', pack: 8 }
 ];
 const FAQS = [
   { q: 'What pack sizes are available?', a: 'All eight Bharat Aroma packs come in 30 kg bags (14.5 × 32 × 4 in).' },
