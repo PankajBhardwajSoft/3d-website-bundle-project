@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<script src="./image-slot.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -94,8 +94,8 @@ html{scroll-behavior:smooth}
         <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-style:italic;color:#f6ecd6;margin-top:-8px">{{ cur.line }}</div>
         <p style="font-size:17px;line-height:1.7;margin:0;max-width:470px;color:#efe3c8;text-wrap:pretty">Bharat Aroma brings you the finest basmati rice, aged to perfection for rich aroma, flavour and purity in every grain.</p>
         <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:#efe3c8;border-top:1px solid rgba(243,212,138,0.35);padding-top:18px">
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">Net weight</span><span style="font-weight:700;font-size:16px">30 kg</span></div>
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">Bag size</span><span style="font-weight:700;font-size:16px">14.5 × 32 × 4 in</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">Pack sizes</span><span style="font-weight:700;font-size:16px">30 kg · 10 kg · 5 kg</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">30 kg bag size</span><span style="font-weight:700;font-size:16px">14.5 × 32 × 4 in</span></div>
           <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#e2bd6b">Best before</span><span style="font-weight:700;font-size:16px">24 months</span></div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
@@ -134,7 +134,7 @@ html{scroll-behavior:smooth}
 
   <section id="journey" data-screen-label="Journey" style="background:#120c07;color:#efe3c8">
     <div style="max-width:1280px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:start">
-      <div style="position:sticky;top:120px;display:flex;flex-direction:column;gap:22px">
+      <div style="position:{{ introPos }};top:120px;display:flex;flex-direction:column;gap:22px">
         <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">From field to plate</div>
         <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,4.6vw,60px);line-height:1.04;margin:0;color:#f6ecd6">How every grain of Bharat Aroma is made</h2>
         <p style="margin:0;font-size:17px;line-height:1.7;color:#c9b99a;max-width:440px">Four steps that bring you India’s heritage rice.<br><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#e2bd6b">Khet se thaali tak, har kadam par dhyaan.</span></p>
@@ -151,8 +151,7 @@ html{scroll-behavior:smooth}
         <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
           <div id="{{ s.id }}" data-step="{{ $index }}" style="min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:18px;border-top:1px solid #3a2c20;padding:48px 0;opacity:{{ s.op }};transition:opacity 0.5s">
             <div style="position:relative;width:100%;aspect-ratio:16/10;margin-bottom:8px">
-              <image-slot id="journey-{{ $index }}" shape="rect" src="{{ s.img }}" placeholder="{{ s.ph }}"></image-slot>
-              <div style="position:absolute;right:-10px;bottom:-26px;font-family:Cinzel,serif;font-size:clamp(70px,9vw,128px);line-height:0.85;color:#e2bd6b;font-weight:600;pointer-events:none;text-shadow:0 6px 24px rgba(0,0,0,0.6)">{{ s.num }}</div>
+              <img src="{{ s.img }}" alt="{{ s.ph }}" loading="lazy" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;touch-action:pan-y pan-x;-webkit-user-drag:none"></img>
             </div>
             <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.3em;color:#e2bd6b">{{ s.title }}</div>
             <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:0;color:#f6ecd6">{{ s.head }}</h3>
@@ -176,9 +175,9 @@ html{scroll-behavior:smooth}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:#3a2c20;border:1px solid #3a2c20">
         <sc-for list="{{ process }}" as="p" hint-placeholder-count="4">
           <div style="background:#1b130d;padding:0 0 30px;display:flex;flex-direction:column;gap:12px">
-            <div style="width:100%;aspect-ratio:4/3;margin-bottom:10px"><image-slot id="mill-{{ $index }}" shape="rect" src="{{ p.img }}" placeholder="{{ p.ph }}"></image-slot></div>
+            <div style="width:100%;aspect-ratio:4/3;margin-bottom:10px"><img src="{{ p.img }}" alt="{{ p.ph }}" loading="lazy" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;touch-action:pan-y pan-x;-webkit-user-drag:none"></img></div>
             <div style="display:flex;flex-direction:column;gap:12px;padding:0 26px">
-            <div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;transform:rotate(45deg);background:#c9a35a"></span><span style="font-family:Cinzel,serif;font-size:13px;letter-spacing:0.12em;color:#c9a35a">{{ p.num }}</span></div>
+            <div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;transform:rotate(45deg);background:#c9a35a"></span></div>
             <div style="font-family:Cinzel,serif;font-weight:600;font-size:22px;color:#f3d48a">{{ p.title }}</div>
             <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#e2bd6b">{{ p.hi }}</div>
             <p style="margin:0;font-size:15px;line-height:1.7;color:#d9c7a3">{{ p.body }}</p>
@@ -197,7 +196,7 @@ html{scroll-behavior:smooth}
         <p style="margin:0;font-size:17px;line-height:1.75;color:#4a3b2d;text-wrap:pretty">Our basmati starts with farming families who have grown India’s heritage rice for generations in the fertile plains of the north. They know the soil, the water and the season, and every grain carries that care from the field to your plate.</p>
       </div>
       <div style="position:relative;padding-bottom:90px">
-      <div style="width:100%;aspect-ratio:5/4"><image-slot id="farmers-main" shape="rect" src="assets/photo-field.jpg" placeholder="Farmer in a basmati paddy field"></image-slot></div>
+      <div style="width:100%;aspect-ratio:5/4"><img src="assets/photo-field.jpg" alt="Farmer in a basmati paddy field" loading="lazy" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;touch-action:pan-y pan-x;-webkit-user-drag:none"></img></div>
       <blockquote style="position:absolute;left:-28px;right:22%;bottom:0;margin:0;background:#1b130d;color:#efe3c8;padding:36px 34px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.6)">
         <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,2.6vw,36px);line-height:1.15;color:#f3d48a;font-style:italic">“Achha chawal khet mein hi shuru hota hai.”</div>
         <div style="font-size:15px;color:#c9b99a;line-height:1.6">Good rice starts in the field. That is why every Bharat Aroma pack begins with paddy from the basmati belt.</div>
@@ -223,7 +222,7 @@ html{scroll-behavior:smooth}
           <video src="{{ film.src }}" controls="" playsInline="" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
         </sc-if>
         <sc-if value="{{ film.none }}" hint-placeholder-val="{{ true }}">
-          <iframe src="Brand Film.dc.html" title="Bharat Aroma brand film" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          <iframe src="Brand Film.dc.html?v=3" title="Bharat Aroma brand film" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
         </sc-if>
       </div>
     </div>
@@ -234,7 +233,7 @@ html{scroll-behavior:smooth}
       <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
         <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">Our Range</div>
         <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Eight basmati packs, one standard of purity</h2>
-        <p style="margin:0;max-width:560px;font-size:16px;line-height:1.7;color:#5d4c3c">All packs are 30 kg. Select a pack to view it in 3D.</p>
+        <p style="margin:0;max-width:560px;font-size:16px;line-height:1.7;color:#5d4c3c">Available in 30 kg, 10 kg and 5 kg packs.</p>
       </div>
       <sc-for list="{{ ranges }}" as="g" hint-placeholder-count="3">
       <div style="display:flex;flex-direction:column;gap:22px">
@@ -247,7 +246,7 @@ html{scroll-behavior:smooth}
           <button onClick="{{ p.view }}" style="text-align:left;background:#fff;border:1px solid #eadfc8;padding:18px 18px 20px;cursor:pointer;display:flex;flex-direction:column;gap:14px;color:#2a1d14;transition:transform 0.25s, box-shadow 0.25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(60,35,10,0.35)">
             <div style="width:100%;aspect-ratio:0.66;display:flex;align-items:center;justify-content:center;background:#fbf8f2">
               <sc-if value="{{ p.hasThumb }}" hint-placeholder-val="{{ false }}">
-                <div role="img" aria-label="{{ p.name }} 30 kg pack" style="width:92%;height:96%;background-image:url({{ p.thumb }});background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 10px 14px rgba(40,20,5,0.25))"></div>
+                <div role="img" aria-label="{{ p.name }} pack" style="width:92%;height:96%;background-image:url({{ p.thumb }});background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 10px 14px rgba(40,20,5,0.25))"></div>
               </sc-if>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #eadfc8;padding-top:14px">
@@ -256,7 +255,7 @@ html{scroll-behavior:smooth}
                 <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">{{ p.colorName }} pack</span>
               </div>
               <div style="font-family:Cinzel,serif;font-weight:600;font-size:19px">{{ p.name }}</div>
-              <div style="font-size:14px;color:#5d4c3c">{{ p.line }} · 30 kg</div>
+              <div style="font-size:14px;color:#5d4c3c">{{ p.line }} · 30 / 10 / 5 kg</div>
             </div>
           </button>
         </sc-for>
@@ -335,7 +334,7 @@ html{scroll-behavior:smooth}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px">
         <sc-for list="{{ recipes }}" as="r" hint-placeholder-count="8">
           <div style="background:#faf6ee;border:1px solid #e2d4b8;padding:0 0 22px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:transform 0.25s, box-shadow 0.25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(60,35,10,0.35)">
-            <div style="width:100%;aspect-ratio:4/3;margin-bottom:6px"><image-slot id="recipe-{{ $index }}" shape="rect" src="{{ r.img }}" placeholder="{{ r.name }} photo"></image-slot></div>
+            <div style="width:100%;aspect-ratio:4/3;margin-bottom:6px"><img src="{{ r.img }}" alt="{{ r.name }}" loading="lazy" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;touch-action:pan-y pan-x;-webkit-user-drag:none"></img></div>
             <div style="display:flex;flex-direction:column;gap:12px;padding:0 24px;flex:1">
             <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#8a6420;font-weight:700">{{ r.region }}</span>
             <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:1.05">{{ r.name }}</div>
@@ -395,7 +394,7 @@ html{scroll-behavior:smooth}
           <input name="city" placeholder="City / Country" style="padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;min-width:0"></input>
           <select name="product" style="grid-column:1 / -1;padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;color:#2a1d14">
             <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
-              <option>{{ p.name }} ({{ p.colorName }}) – 30 kg</option>
+              <option>{{ p.name }} ({{ p.colorName }})</option>
             </sc-for>
           </select>
           <textarea name="message" rows="4" placeholder="Quantity and requirement" style="grid-column:1 / -1;padding:14px;border:1px solid #d8c9aa;background:#fff;font-size:15px;resize:vertical"></textarea>
@@ -458,7 +457,7 @@ const STEPS = [
   { title: 'Sourced', hi: 'Ugaakar', ph: 'Basmati paddy field', img: 'assets/photo-field.jpg', head: 'From India’s basmati belt', body: 'Our paddy comes from India’s basmati belt, where this heritage rice has been grown for centuries.' },
   { title: 'Aged', hi: 'Sanjokar', ph: 'Paddy stored for ageing', img: 'assets/photo-ageing.jpg', head: 'Naturally aged for length and fragrance', body: 'The grain is rested before milling, so it cooks longer, separates cleanly and carries a richer aroma.' },
   { title: 'Milled', hi: 'Nikhaarkar', ph: 'Rice milling line', img: 'assets/photo-mill.jpg', head: 'Hygienically processed', body: 'In our modern mill, the rice is cleaned, milled and graded so only extra-long, even grains go into the bag.' },
-  { title: 'Packed', hi: 'Sahejkar', ph: 'Sealed 30 kg packs', img: 'assets/pack-7.jpg', head: 'Sealed in 30 kg bags', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
+  { title: 'Packed', hi: 'Sahejkar', ph: 'Sealed packs', img: 'assets/pack-7.jpg', head: 'Sealed in 30, 10 and 5 kg packs', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
 ];
 const PROCESS = [
   { title: 'Cleaning', ph: 'Paddy cleaning', img: 'assets/photo-cleaning.jpg', hi: 'Saaf-safaai', body: 'Dust, stones and husk are removed from the paddy before milling.' },
@@ -482,7 +481,7 @@ const RECIPES = [
   { name: 'Kheer', img: 'assets/recipe-kheer.png', region: 'All India', desc: 'Rice simmered in milk with cardamom, sugar and nuts.', pack: 8 }
 ];
 const FAQS = [
-  { q: 'What pack sizes are available?', a: 'All eight Bharat Aroma packs come in 30 kg bags (14.5 × 32 × 4 in).' },
+  { q: 'What pack sizes are available?', a: 'Bharat Aroma rice is available in 30 kg, 10 kg and 5 kg packs.' },
   { q: 'What is the difference between 1121 Steam and 1121 Golden rice?', a: 'Both are 1121 extra-long basmati. Steam rice is steam-treated and stays creamy white; Golden rice is parboiled, which gives it a golden tint and firmer, more separate grains.' },
   { q: 'Where is the rice produced?', a: 'Bharat Aroma is India’s heritage rice, grown in the basmati belt of India and milled and packed in our own facility.' },
   { q: 'How long does it keep, and how should it be stored?', a: 'Best before 24 months from the date of packing. Store in a cool, dry place away from direct sunlight.' },
@@ -506,6 +505,8 @@ class Component extends DCLogic {
   cache = {};
 
   async componentDidMount() {
+    this._rs = () => { const w = window.innerWidth >= 960; if (w !== this.state.wide) this.setState({ wide: w }); };
+    window.addEventListener('resize', this._rs); this._rs();
     this.THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
     if (this._dead) return;
     this.initScene();
@@ -770,6 +771,7 @@ class Component extends DCLogic {
   renderVals() {
     const { idx } = this.state, cur = PRODUCTS[idx];
     return {
+      introPos: this.state.wide ? 'sticky' : 'static', numRight: this.state.wide ? '-10px' : '10px',
       canvasRef: this.canvasRef,
       heroRef: this.heroRef, grainRef: this.grainRef, s1Ref: this.s1Ref, s2Ref: this.s2Ref, s3Ref: this.s3Ref, cueRef: this.cueRef, barRef: this.barRef,
       cur,
