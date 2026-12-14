@@ -28,9 +28,9 @@ html{scroll-behavior:smooth}
       <sc-if value="{{ navWide }}" hint-placeholder-val="{{ true }}">
       <nav style="display:flex;gap:30px;font-size:14px;font-weight:600;letter-spacing:0.02em;flex-wrap:wrap">
         <a href="#top">Home</a>
-        <a href="#range">Our Range</a>
         <a href="#journey">Our Journey</a>
         <a href="#film">Film</a>
+        <a href="#range">Our Range</a>
         <a href="#about">About Us</a>
         <a href="#recipes">Recipes</a>
         <a href="#faq">FAQs</a>
@@ -50,9 +50,9 @@ html{scroll-behavior:smooth}
       <div style="position:absolute;left:0;right:0;top:100%;background:#1b130d;border-bottom:1px solid #3a2c20;box-shadow:0 18px 30px rgba(0,0,0,.4);max-height:calc(100vh - 90px);overflow-y:auto">
         <nav style="display:flex;flex-direction:column;font-size:15px;font-weight:600;letter-spacing:0.02em">
           <a href="#top" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">Home</a>
-          <a href="#range" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">Our Range</a>
           <a href="#journey" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">Our Journey</a>
           <a href="#film" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">Film</a>
+          <a href="#range" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">Our Range</a>
           <a href="#about" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">About Us</a>
           <a href="#recipes" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">Recipes</a>
           <a href="#faq" onClick="{{ closeMenu }}" style="padding:14px 24px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid #3a2c20" style-hover="background:#2a1d14;color:#f3d48a">FAQs</a>
@@ -301,10 +301,9 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div style="position:relative;aspect-ratio:1.15;background:radial-gradient(ellipse at 50% 40%,#3a2210 0%,#1d120a 60%,#120c07 100%);overflow:hidden">
-        <sc-for list="{{ fan }}" as="f" hint-placeholder-count="5">
-          <div style="position:absolute;left:50%;bottom:-6%;width:34%;aspect-ratio:0.62;margin-left:-17%;transform-origin:50% 100%;transform:{{ f.tf }};z-index:{{ f.z }};background-image:url({{ f.thumb }});background-size:contain;background-position:center bottom;background-repeat:no-repeat;filter:drop-shadow(0 18px 24px rgba(0,0,0,0.55))"></div>
-        </sc-for>
-        <div style="position:absolute;left:24px;top:22px;font-family:Cinzel,serif;font-size:11px;letter-spacing:0.3em;color:#e2bd6b">Since 1978</div>
+        <img src="assets/photo-heritage.jpg" alt="Farmer holding basmati paddy in a ripe field" loading="lazy" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></img>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,7,0.55) 0%,rgba(18,12,7,0) 30%)"></div>
+        <div style="position:absolute;left:24px;top:22px;font-family:Cinzel,serif;font-size:11px;letter-spacing:0.3em;color:#f3d48a">Since 1978</div>
       </div>
     </div>
   </section>
@@ -480,7 +479,7 @@ const STEPS = [
   { title: 'Sourced', hi: 'Ugaakar', ph: 'Basmati paddy field', img: 'assets/photo-field.jpg', head: 'From India’s basmati belt', body: 'Our paddy comes from India’s basmati belt, where this heritage rice has been grown for centuries.' },
   { title: 'Aged', hi: 'Sanjokar', ph: 'Paddy stored for ageing', img: 'assets/photo-ageing.jpg', head: 'Naturally aged for length and fragrance', body: 'The grain is rested before milling, so it cooks longer, separates cleanly and carries a richer aroma.' },
   { title: 'Milled', hi: 'Nikhaarkar', ph: 'Rice milling line', img: 'assets/photo-mill.jpg', head: 'Hygienically processed', body: 'In our modern mill, the rice is cleaned, milled and graded so only extra-long, even grains go into the bag.' },
-  { title: 'Packed', hi: 'Sahejkar', ph: 'Sealed packs', img: 'assets/pack-7.jpg', head: 'Sealed in 30, 10 and 5 kg packs', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
+  { title: 'Packed', hi: 'Sahejkar', ph: 'Rice being packed', img: 'assets/photo-packing.jpg', head: 'Sealed in 30, 10 and 5 kg packs', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
 ];
 const PROCESS = [
   { title: 'Cleaning', ph: 'Paddy cleaning', img: 'assets/photo-cleaning.jpg', hi: 'Saaf-safaai', body: 'Dust, stones and husk are removed from the paddy before milling.' },
