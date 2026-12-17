@@ -179,44 +179,18 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section id="process" data-screen-label="Process" style="background:#1b130d;color:#efe3c8;border-top:1px solid #3a2c20">
-    <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,80px) clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:40px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">Inside the mill</div>
-          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0;color:#f6ecd6">Four checks before the bag is sealed</h2>
-        </div>
-        <span style="font-size:14px;color:#c9b99a">India’s heritage rice</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:#3a2c20;border:1px solid #3a2c20">
-        <sc-for list="{{ process }}" as="p" hint-placeholder-count="4">
-          <div style="background:#1b130d;padding:0 0 30px;display:flex;flex-direction:column;gap:12px">
-            <div style="width:100%;aspect-ratio:4/3;margin-bottom:10px"><img src="{{ p.img }}" alt="{{ p.ph }}" loading="lazy" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;touch-action:pan-y pan-x;-webkit-user-drag:none"></img></div>
-            <div style="display:flex;flex-direction:column;gap:12px;padding:0 26px">
-            <div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;transform:rotate(45deg);background:#c9a35a"></span></div>
-            <div style="font-family:Cinzel,serif;font-weight:600;font-size:22px;color:#f3d48a">{{ p.title }}</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#e2bd6b">{{ p.hi }}</div>
-            <p style="margin:0;font-size:15px;line-height:1.7;color:#d9c7a3">{{ p.body }}</p>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="farmers" data-screen-label="Farmers" style="background:#f1e8d6">
-    <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,10vw,96px) clamp(18px,4vw,28px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center">
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#a77a26">Our farmers</div>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0">Bharat ki mitti, Bharat ke kisaan</h2>
-        <p style="margin:0;font-size:17px;line-height:1.75;color:#4a3b2d;text-wrap:pretty">Our basmati starts with farming families who have grown India’s heritage rice for generations in the fertile plains of the north. They know the soil, the water and the season, and every grain carries that care from the field to your plate.</p>
-      </div>
-      <div style="position:relative;padding-bottom:90px">
-      <div style="width:100%;aspect-ratio:5/4"><img src="assets/photo-field.jpg" alt="Farmer in a basmati paddy field" loading="lazy" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;touch-action:pan-y pan-x;-webkit-user-drag:none"></img></div>
-      <blockquote style="position:absolute;left:-28px;right:22%;bottom:0;margin:0;background:#1b130d;color:#efe3c8;padding:36px 34px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.6)">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,2.6vw,36px);line-height:1.15;color:#f3d48a;font-style:italic">“Achha chawal khet mein hi shuru hota hai.”</div>
-        <div style="font-size:15px;color:#c9b99a;line-height:1.6">Good rice starts in the field. That is why every Bharat Aroma pack begins with paddy from the basmati belt.</div>
-      </blockquote>
+  <section id="farmers" data-screen-label="Farmers" style="position:relative;background:#120c07;color:#f6ecd6;overflow:hidden">
+    <img src="assets/photo-heritage.jpg" alt="Farmer's hands holding basmati paddy" loading="lazy" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%"></img>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,7,0.92) 0%,rgba(18,12,7,0.75) 42%,rgba(18,12,7,0.15) 75%)"></div>
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(80px,12vw,140px) clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:22px;max-width:1280px">
+      <div style="max-width:560px;display:flex;flex-direction:column;gap:22px">
+        <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#e2bd6b">Our farmers</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1.02;margin:0">Bharat ki mitti, Bharat ke kisaan</h2>
+        <p style="margin:0;font-size:17px;line-height:1.75;color:#d9c7a3">Our basmati starts with farming families who have grown India’s heritage rice for generations in the fertile plains of the north. They know the soil, the water and the season, and every grain carries that care from the field to your plate.</p>
+        <blockquote style="margin:10px 0 0;border-left:2px solid #c9a35a;padding:4px 0 4px 22px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,2.6vw,34px);line-height:1.15;color:#f3d48a;font-style:italic">“Achha chawal khet mein hi shuru hota hai.”</div>
+          <div style="font-size:15px;color:#c9b99a;line-height:1.6">Good rice starts in the field. That is why every Bharat Aroma pack begins with paddy from the basmati belt.</div>
+        </blockquote>
       </div>
     </div>
   </section>
@@ -238,7 +212,7 @@ html{scroll-behavior:smooth}
           <video src="{{ film.src }}" controls="" playsInline="" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
         </sc-if>
         <sc-if value="{{ film.none }}" hint-placeholder-val="{{ true }}">
-          <iframe src="Brand Film.dc.html?v=3" title="Bharat Aroma brand film" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          <iframe src="Brand Film.dc.html?v=4" title="Bharat Aroma brand film" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
         </sc-if>
       </div>
     </div>
@@ -300,11 +274,7 @@ html{scroll-behavior:smooth}
           </div>
         </div>
       </div>
-      <div style="position:relative;aspect-ratio:1.15;background:radial-gradient(ellipse at 50% 40%,#3a2210 0%,#1d120a 60%,#120c07 100%);overflow:hidden">
-        <img src="assets/photo-heritage.jpg" alt="Farmer holding basmati paddy in a ripe field" loading="lazy" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></img>
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,7,0.55) 0%,rgba(18,12,7,0) 30%)"></div>
-        <div style="position:absolute;left:24px;top:22px;font-family:Cinzel,serif;font-size:11px;letter-spacing:0.3em;color:#f3d48a">Since 1978</div>
-      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#3a2c20;border:1px solid #3a2c20"><div style="background:#1b130d;padding:30px 26px;display:flex;flex-direction:column;gap:10px"><div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(48px,5vw,64px);line-height:0.95;color:#f3d48a">1978</div><div style="font-size:14px;line-height:1.5;color:#d9c7a3">Rooted in the basmati belt since</div></div><div style="background:#1b130d;padding:30px 26px;display:flex;flex-direction:column;gap:10px"><div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(48px,5vw,64px);line-height:0.95;color:#f3d48a">8</div><div style="font-size:14px;line-height:1.5;color:#d9c7a3">Basmati packs across three ranges</div></div><div style="background:#1b130d;padding:30px 26px;display:flex;flex-direction:column;gap:10px"><div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(48px,5vw,64px);line-height:0.95;color:#f3d48a">24</div><div style="font-size:14px;line-height:1.5;color:#d9c7a3">Months shelf life, sealed fresh</div></div><div style="background:#1b130d;padding:30px 26px;display:flex;flex-direction:column;gap:10px"><div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(48px,5vw,64px);line-height:0.95;color:#f3d48a">28+</div><div style="font-size:14px;line-height:1.5;color:#d9c7a3">Rice recipes, one QR scan away</div></div></div>
     </div>
   </section>
 
@@ -480,12 +450,6 @@ const STEPS = [
   { title: 'Aged', hi: 'Sanjokar', ph: 'Paddy stored for ageing', img: 'assets/photo-ageing.jpg', head: 'Naturally aged for length and fragrance', body: 'The grain is rested before milling, so it cooks longer, separates cleanly and carries a richer aroma.' },
   { title: 'Milled', hi: 'Nikhaarkar', ph: 'Rice milling line', img: 'assets/photo-mill.jpg', head: 'Hygienically processed', body: 'In our modern mill, the rice is cleaned, milled and graded so only extra-long, even grains go into the bag.' },
   { title: 'Packed', hi: 'Sahejkar', ph: 'Rice being packed', img: 'assets/photo-packing.jpg', head: 'Sealed in 30, 10 and 5 kg packs', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
-];
-const PROCESS = [
-  { title: 'Cleaning', ph: 'Paddy cleaning', img: 'assets/photo-cleaning.jpg', hi: 'Saaf-safaai', body: 'Dust, stones and husk are removed from the paddy before milling.' },
-  { title: 'Ageing', ph: 'Silos / storage', img: 'assets/photo-silos.jpg', hi: 'Samay ka swaad', body: 'The grain is naturally aged, which brings out its length, aroma and fluffiness.' },
-  { title: 'Dehusking', ph: 'Husking machine', img: 'assets/photo-dehusking.jpg', hi: 'Chhilka utaarna', body: 'The outer husk is gently removed and the grain is milled and polished.' },
-  { title: 'Grading', ph: 'Sorted grains close-up', img: 'assets/photo-mill.jpg', hi: 'Chhaant kar', body: 'Grains are sorted by length and colour so every bag is even and consistent.' }
 ];
 const RANGES = [
   { name: 'Premium 1121', hi: 'Khaas mauke ke liye', desc: 'Extra-long 1121 basmati, steam and golden', files: [1, 2, 3, 4] },
@@ -830,7 +794,6 @@ class Component extends DCLogic {
         if (m) return { yt: true, file: false, none: false, src: 'https://www.youtube.com/embed/' + m[1] + '?rel=0&modestbranding=1' };
         if (u) return { yt: false, file: true, none: false, src: u };
         return { yt: false, file: false, none: true, src: '' }; })(),
-      process: PROCESS.map((p, i) => ({ ...p, num: '0' + (i + 1) })),
       ranges: RANGES.map(g => ({ ...g, items: g.files.map(f => {
         const i = PRODUCTS.findIndex(p => p.file === f), p = PRODUCTS[i], th = (this.state.thumbs || {})[i];
         return { ...p, thumb: th || '', hasThumb: !!th, view: () => this.select(i, true) };
