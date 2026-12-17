@@ -179,31 +179,6 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section id="process" data-screen-label="Process" style="background:#f1e8d6;color:#2a1d14">
-    <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,80px) clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:40px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="font-family:Cinzel,serif;font-size:12px;letter-spacing:0.28em;color:#8a6420">Inside the mill</div>
-          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0;color:#2a1d14">Four checks before the bag is sealed</h2>
-        </div>
-        <span style="font-size:14px;color:#5d4c3c">India’s heritage rice</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:#e2d4b8;border:1px solid #e2d4b8">
-        <sc-for list="{{ process }}" as="p" hint-placeholder-count="4">
-          <div style="background:#faf6ee;padding:0 0 30px;display:flex;flex-direction:column;gap:12px">
-            <div style="padding:34px 26px 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:88px;line-height:0.9;color:#a77a26">{{ p.n }}</div>
-            <div style="display:flex;flex-direction:column;gap:12px;padding:0 26px">
-            <div style="width:40px;height:2px;background:#a77a26"></div>
-            <div style="font-family:Cinzel,serif;font-weight:600;font-size:22px;color:#2a1d14">{{ p.title }}</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#8a6420">{{ p.hi }}</div>
-            <p style="margin:0;font-size:15px;line-height:1.7;color:#4a3b2d">{{ p.body }}</p>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
   <section id="farmers" data-screen-label="Farmers" style="position:relative;background:#120c07;color:#f6ecd6;overflow:hidden">
     <img src="assets/photo-heritage.jpg" alt="Farmer's hands holding basmati paddy" loading="lazy" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%"></img>
     <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,7,0.92) 0%,rgba(18,12,7,0.75) 42%,rgba(18,12,7,0.15) 75%)"></div>
@@ -237,7 +212,7 @@ html{scroll-behavior:smooth}
           <video src="{{ film.src }}" controls="" playsInline="" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
         </sc-if>
         <sc-if value="{{ film.none }}" hint-placeholder-val="{{ true }}">
-          <iframe src="Brand Film.dc.html?v=3" title="Bharat Aroma brand film" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          <iframe src="Brand Film.dc.html?v=4" title="Bharat Aroma brand film" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
         </sc-if>
       </div>
     </div>
@@ -475,12 +450,6 @@ const STEPS = [
   { title: 'Aged', hi: 'Sanjokar', ph: 'Paddy stored for ageing', img: 'assets/photo-ageing.jpg', head: 'Naturally aged for length and fragrance', body: 'The grain is rested before milling, so it cooks longer, separates cleanly and carries a richer aroma.' },
   { title: 'Milled', hi: 'Nikhaarkar', ph: 'Rice milling line', img: 'assets/photo-mill.jpg', head: 'Hygienically processed', body: 'In our modern mill, the rice is cleaned, milled and graded so only extra-long, even grains go into the bag.' },
   { title: 'Packed', hi: 'Sahejkar', ph: 'Rice being packed', img: 'assets/photo-packing.jpg', head: 'Sealed in 30, 10 and 5 kg packs', body: 'Every pack is sealed for freshness with a shelf life of 24 months, and carries a QR code to 28+ rice recipes from across India.' }
-];
-const PROCESS = [
-  { n: '01', title: 'Cleaning', ph: 'Paddy cleaning', img: 'assets/photo-cleaning.jpg', hi: 'Saaf-safaai', body: 'Dust, stones and husk are removed from the paddy before milling.' },
-  { n: '02', title: 'Ageing', ph: 'Silos / storage', img: 'assets/photo-silos.jpg', hi: 'Samay ka swaad', body: 'The grain is naturally aged, which brings out its length, aroma and fluffiness.' },
-  { n: '03', title: 'Dehusking', ph: 'Husking machine', img: 'assets/photo-dehusking.jpg', hi: 'Chhilka utaarna', body: 'The outer husk is gently removed and the grain is milled and polished.' },
-  { n: '04', title: 'Grading', ph: 'Sorted grains close-up', img: 'assets/photo-mill.jpg', hi: 'Chhaant kar', body: 'Grains are sorted by length and colour so every bag is even and consistent.' }
 ];
 const RANGES = [
   { name: 'Premium 1121', hi: 'Khaas mauke ke liye', desc: 'Extra-long 1121 basmati, steam and golden', files: [1, 2, 3, 4] },
@@ -825,7 +794,6 @@ class Component extends DCLogic {
         if (m) return { yt: true, file: false, none: false, src: 'https://www.youtube.com/embed/' + m[1] + '?rel=0&modestbranding=1' };
         if (u) return { yt: false, file: true, none: false, src: u };
         return { yt: false, file: false, none: true, src: '' }; })(),
-      process: PROCESS.map((p, i) => ({ ...p, num: '0' + (i + 1) })),
       ranges: RANGES.map(g => ({ ...g, items: g.files.map(f => {
         const i = PRODUCTS.findIndex(p => p.file === f), p = PRODUCTS[i], th = (this.state.thumbs || {})[i];
         return { ...p, thumb: th || '', hasThumb: !!th, view: () => this.select(i, true) };
